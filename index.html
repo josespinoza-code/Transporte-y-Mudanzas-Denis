@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transporte & Mudanzas Denis | Mudamos lo que más te importa</title>
+  <meta name="description"
+    content="Transporte seguro, rápido y confiable en todo el país. Mudanzas residenciales y comerciales.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- ============ BARRA DE NAVEGACIÓN ============ -->
+  <div class="topbar" id="topbar">
+    <header class="header container">
+      <a href="#inicio" class="logo">
+        <!-- Reemplaza por tu logo: <img src="logo.png" alt="Logo"> -->
+        <img src="img/logo.png" alt="Logo Transporte & Mudanzas Denis">
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#inicio" class="active">INICIO</a>
+        <a href="#servicios">SERVICIOS</a>
+        <a href="#camiones">CAMIONES</a>
+        <a href="#nosotros">NOSOTROS</a>
+        <a href="#opiniones">OPINIONES</a>
+        <a href="#contacto">CONTACTO</a>
+      </nav>
+      <a href="https://wa.me/50686690355" target="_blank" rel="noopener" class="header__wa">
+        <svg class="wa-ico" viewBox="0 0 24 24">
+          <use href="#i-wa" />
+        </svg>
+        <span><strong>8669 0355</strong><small>Abierto las 24 horas</small></span>
+      </a>
+      <button class="burger" id="burger" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    </header>
+    <!-- Barra de avance: el camión recorre la línea y se carga al bajar -->
+    <div class="ruta" aria-hidden="true">
+      <div class="ruta__linea"></div>
+      <svg class="ruta__camion" viewBox="0 0 56 28">
+        <rect class="caja" x="2" y="3" width="34" height="18" rx="2" />
+        <rect class="carga" x="4" y="5" width="30" height="14" />
+        <path class="cabina" d="M38 8h9l7 8v5H38Z" />
+        <path class="ventana" d="M41 10.5h5l4 5h-9Z" />
+        <circle class="rueda" cx="11" cy="22" r="4.5" />
+        <circle class="rueda" cx="45" cy="22" r="4.5" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="inicio">
+    <!-- Carrusel de fondo (4 fotos): cambia el src de cada imagen por las tuyas -->
+    <div class="hero__bg" id="heroSlides">
+      <img class="hero__slide active" src="https://picsum.photos/seed/camion-ruta-1/1600/900" alt="">
+      <img class="hero__slide" src="https://picsum.photos/seed/camion-ruta-2/1600/900" alt="">
+      <img class="hero__slide" src="https://picsum.photos/seed/camion-ruta-3/1600/900" alt="">
+      <img class="hero__slide" src="https://picsum.photos/seed/camion-ruta-4/1600/900" alt="">
+    </div>
+    <div class="hero__dots" id="heroDots"></div>
+    <div class="hero__overlay"></div>
+
+
+    <div class="hero__content container">
+      <p class="hero__brand">TRANSPORTE &amp; MUDANZAS DENIS</p>
+      <h1>MUDAMOS<br><em>LO QUE MÁS<br>TE IMPORTA</em></h1>
+      <p class="hero__text">Transporte seguro, rápido y confiable<br>en todo el país.</p>
+
+      <ul class="hero__badges">
+        <li>
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Zm-1.2 14-3.3-3.3 1.4-1.4 1.9 1.9 4.4-4.4 1.4 1.4-5.8 5.8Z" />
+          </svg>
+          <span>Seguridad<br>Garantizada</span>
+        </li>
+        <li>
+          <span class="badge-247">24/7</span>
+          <span>Disponibles<br>24/7</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4.2" />
+            <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7H4Z" />
+          </svg>
+          <span>Personal<br>Calificado</span>
+        </li>
+      </ul>
+
+      <a href="https://wa.me/50686690355?text=Hola,%20quiero%20cotizar%20una%20mudanza" target="_blank" rel="noopener"
+        class="btn btn--yellow">
+        <svg class="wa-ico" viewBox="0 0 24 24">
+          <use href="#i-wa" />
+        </svg>
+        COTIZA POR WHATSAPP
+        <svg class="chev" viewBox="0 0 24 24">
+          <path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" />
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ SERVICIOS ============ -->
+  <section class="services" id="servicios">
+    <h2 class="title">NUESTROS SERVICIOS</h2>
+    <div class="services__grid container">
+      <article class="card service">
+        <div class="service__img"><img src="https://picsum.photos/seed/casa-moderna/400/300"
+            alt="Mudanzas residenciales"></div>
+        <div class="service__icon"><svg viewBox="0 0 24 24">
+            <path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3L12 3Z" />
+          </svg></div>
+        <h3>MUDANZAS RESIDENCIALES</h3>
+        <p>Trasladamos tu hogar con cuidado y eficiencia.</p>
+      </article>
+      <article class="card service">
+        <div class="service__img"><img src="https://picsum.photos/seed/oficina-cajas/400/300"
+            alt="Mudanzas comerciales"></div>
+        <div class="service__icon"><svg viewBox="0 0 24 24">
+            <path d="M5 21V3h9v6h5v12H5Zm3-14v2h2V7H8Zm0 4v2h2v-2H8Zm0 4v2h2v-2H8Zm4 0v2h2v-2h-2Zm0-4v2h2v-2h-2Z" />
+          </svg></div>
+        <h3>MUDANZAS COMERCIALES</h3>
+        <p>Soluciones para oficinas, negocios y empresas.</p>
+      </article>
+      <article class="card service">
+        <div class="service__img"><img src="https://picsum.photos/seed/furgon-blanco/400/300" alt="Transporte de carga">
+        </div>
+        <div class="service__icon"><svg viewBox="0 0 24 24">
+            <path d="M2 5h12v10H2V5Zm13 3h4l3 3v4h-2a2.5 2.5 0 0 1-5 0H9a2.5 2.5 0 0 1-5 0H2v-1h13V8Z" />
+          </svg></div>
+        <h3>TRANSPORTE DE CARGA</h3>
+        <p>Furgones cerrados de diferentes medidas para tu carga.</p>
+      </article>
+      <article class="card service">
+        <div class="service__img"><img src="https://picsum.photos/seed/embalaje-caja/400/300"
+            alt="Embalaje profesional"></div>
+        <div class="service__icon"><svg viewBox="0 0 24 24">
+            <path d="M3 8h18v3H3V8Zm1 4h16v9H4v-9Zm6 1v2h4v-2h-4ZM12 3c-2 0-4 1-4 3h3V8h2V6h3c0-2-2-3-4-3Z" />
+          </svg></div>
+        <h3>EMBALAJE PROFESIONAL</h3>
+        <p>Protegemos tus muebles con espumas, mantas y cajas.</p>
+      </article>
+      <article class="card service">
+        <div class="service__img"><img src="https://picsum.photos/seed/lavadora-refri/400/300"
+            alt="Traslado de muebles y línea blanca"></div>
+        <div class="service__icon"><svg viewBox="0 0 24 24">
+            <path
+              d="M3 4h3l1 3h14l-2 8H8L5.5 6H3V4Zm5 14a1.7 1.7 0 1 1 0 3.4A1.7 1.7 0 0 1 8 18Zm9 0a1.7 1.7 0 1 1 0 3.4A1.7 1.7 0 0 1 17 18Z" />
+          </svg></div>
+        <h3>TRASLADO DE MUEBLES Y LÍNEA BLANCA</h3>
+        <p>Contamos con carretillas para objetos pesados.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ FLOTA ============ -->
+  <section class="fleet" id="camiones">
+    <h2 class="title title--light">NUESTRA FLOTA DE VEHÍCULOS</h2>
+    <p class="fleet__sub">Unidades adaptadas para cada necesidad</p>
+
+    <div class="carousel container">
+      <button class="carousel__btn carousel__btn--prev" aria-label="Anterior">
+        <svg viewBox="0 0 24 24">
+          <path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" />
+        </svg>
+      </button>
+      <div class="carousel__viewport">
+        <div class="carousel__track" id="track">
+          <article class="vehicle">
+            <img src="https://picsum.photos/seed/furgon-grande/480/300" alt="Furgón grande">
+            <div class="vehicle__body">
+              <h3>FURGÓN GRANDE</h3>
+              <p class="vehicle__spec">Largo: 6.20 m &nbsp;|&nbsp; Alto: 2.20 m<br>Ancho: 2.20 m</p>
+              <p>Ideal para mudanzas grandes y transporte de carga voluminosas.</p>
+            </div>
+          </article>
+          <article class="vehicle">
+            <img src="https://picsum.photos/seed/furgon-mediano/480/300" alt="Furgón mediano">
+            <div class="vehicle__body">
+              <h3>FURGÓN MEDIANO</h3>
+              <p class="vehicle__spec">Largo: 4.30 m &nbsp;|&nbsp; Alto: 2.10 m<br>Ancho: 2.00 m</p>
+              <p>Perfecto para mudanzas medianas y entregas comerciales.</p>
+            </div>
+          </article>
+          <article class="vehicle">
+            <img src="https://picsum.photos/seed/furgon-pequeno/480/300" alt="Furgón pequeño">
+            <div class="vehicle__body">
+              <h3>FURGÓN PEQUEÑO</h3>
+              <p class="vehicle__spec">Largo: 3.20 m &nbsp;|&nbsp; Alto: 1.90 m<br>Ancho: 1.80 m</p>
+              <p>Ideal para mudanzas pequeñas y transporte dentro de la ciudad.</p>
+            </div>
+          </article>
+          <article class="vehicle">
+            <img src="https://picsum.photos/seed/buseta-blanca/480/300" alt="Buseta 16 pasajeros">
+            <div class="vehicle__body">
+              <h3>BUSETA 16 PASAJEROS</h3>
+              <p class="vehicle__spec">Capacidad: 16 pasajeros</p>
+              <p>Transporte de personal, viajes corporativos y actividades especiales.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <button class="carousel__btn carousel__btn--next" aria-label="Siguiente">
+        <svg viewBox="0 0 24 24">
+          <path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" />
+        </svg>
+      </button>
+    </div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <!-- ============ BENEFICIOS ============ -->
+  <section class="perks container" id="nosotros">
+    <div class="perk">
+      <svg viewBox="0 0 48 48" class="perk__ico">
+        <circle cx="24" cy="20" r="14" fill="#0a1f44" />
+        <circle cx="24" cy="20" r="10" fill="none" stroke="#f7b500" stroke-width="2" />
+        <path d="M24 14l2 4 4.5.6-3.3 3.1.8 4.5-4-2.1-4 2.1.8-4.5-3.3-3.1 4.5-.6 2-4Z" fill="#f7b500" />
+        <path d="M15 32 11 46l6-3 3 4 3-13M33 32l4 14-6-3-3 4-3-13" fill="#f7b500" />
+      </svg>
+      <div>
+        <h4>15 AÑOS<br>DE EXPERIENCIA</h4>
+        <p>Brindando un servicio de<br>calidad y confianza.</p>
+      </div>
+    </div>
+    <div class="perk">
+      <svg viewBox="0 0 48 48" class="perk__ico">
+        <path d="M24 3 6 9v13c0 11 7.7 19 18 23 10.3-4 18-12 18-23V9L24 3Z" fill="none" stroke="#0a1f44"
+          stroke-width="3" />
+        <path d="m15 24 7 7 12-13" fill="none" stroke="#0a1f44" stroke-width="4" />
+      </svg>
+      <div>
+        <h4>SEGUROS<br>INCLUIDOS</h4>
+        <p>Seguro de la unidad en caso<br>de accidente y seguro de<br>carga adicional.</p>
+      </div>
+    </div>
+    <div class="perk">
+      <svg viewBox="0 0 48 48" class="perk__ico">
+        <path d="M10 3h20l9 9v33H10V3Z" fill="none" stroke="#0a1f44" stroke-width="3" />
+        <path d="M30 3v9h9" fill="none" stroke="#0a1f44" stroke-width="3" />
+        <path d="M16 20h16M16 27h16M16 34h16" stroke="#0a1f44" stroke-width="3" />
+        <path d="M16 20h4" stroke="#f7b500" stroke-width="3" />
+      </svg>
+      <div>
+        <h4>FACTURACIÓN<br>ELECTRÓNICA</h4>
+        <p>Emitimos proformas y factura<br>electrónica para tu empresa.</p>
+      </div>
+    </div>
+    <div class="perk">
+      <svg viewBox="0 0 48 48" class="perk__ico">
+        <rect x="4" y="9" width="40" height="28" rx="4" fill="none" stroke="#0a1f44" stroke-width="3" />
+        <path d="M4 17h40" stroke="#f7b500" stroke-width="5" />
+        <circle cx="36" cy="30" r="4" fill="none" stroke="#0a1f44" stroke-width="3" />
+        <path d="M9 30h14" stroke="#0a1f44" stroke-width="3" />
+      </svg>
+      <div>
+        <h4>MÚLTIPLES<br>MEDIOS DE PAGO</h4>
+        <p>Efectivo, SINPE Móvil<br>o transferencia bancaria.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALERÍA ============ -->
+  <section class="gallery container">
+    <h2 class="title">GALERÍA DE TRABAJOS</h2>
+    <div class="gallery__grid">
+      <img src="https://picsum.photos/seed/galeria1/400/300" alt="Trabajo 1">
+      <img src="https://picsum.photos/seed/galeria2/400/300" alt="Trabajo 2">
+      <img src="https://picsum.photos/seed/galeria3/400/300" alt="Trabajo 3">
+      <img src="https://picsum.photos/seed/galeria4/400/300" alt="Trabajo 4">
+      <img src="https://picsum.photos/seed/galeria5/400/300" alt="Trabajo 5">
+    </div>
+    <a href="#" class="btn btn--navy btn--sm">
+      <svg viewBox="0 0 24 24">
+        <path
+          d="M9 4 7.5 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.5L15 4H9Zm3 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z" />
+      </svg>
+      VER MÁS FOTOS
+    </a>
+  </section>
+
+  <!-- ============ OPINIONES ============ -->
+  <section class="reviews container" id="opiniones">
+    <h2 class="title">LO QUE DICEN NUESTROS CLIENTES</h2>
+    <div class="reviews__grid">
+      <article class="card review">
+        <div class="stars">★★★★★</div>
+        <p>Excelente servicio, muy responsables y cuidadosos con nuestras cosas. 100% recomendados.</p>
+        <footer><strong>– Andrea Morales</strong><svg class="g-ico" viewBox="0 0 24 24">
+            <use href="#i-g" />
+          </svg></footer>
+      </article>
+      <article class="card review">
+        <div class="stars">★★★★★</div>
+        <p>Puntuales, amables y profesionales. Hicieron nuestra mudanza muy fácil y sin estrés.</p>
+        <footer><strong>– Carlos Jiménez</strong><svg class="g-ico" viewBox="0 0 24 24">
+            <use href="#i-g" />
+          </svg></footer>
+      </article>
+      <article class="card review">
+        <div class="stars">★★★★★</div>
+        <p>Los mejores! Se nota la experiencia y el compromiso con el cliente.</p>
+        <footer><strong>– Mariana Solis</strong><svg class="g-ico" viewBox="0 0 24 24">
+            <use href="#i-g" />
+          </svg></footer>
+      </article>
+      <article class="card review">
+        <div class="stars">★★★★★</div>
+        <p>Muy buen servicio, llegaron a tiempo y en perfecto estado.</p>
+        <footer><strong>– José Vega</strong><svg class="g-ico" viewBox="0 0 24 24">
+            <use href="#i-g" />
+          </svg></footer>
+      </article>
+    </div>
+    <a href="#" class="btn btn--navy btn--sm">VER MÁS OPINIONES EN GOOGLE <svg class="g-ico" viewBox="0 0 24 24">
+        <use href="#i-g" />
+      </svg></a>
+  </section>
+
+  <!-- ============ POR QUÉ ELEGIRNOS ============ -->
+  <section class="why container">
+    <div class="why__box">
+      <img class="why__bg" src="https://picsum.photos/seed/equipo-mudanza/1400/400" alt="">
+      <div class="why__overlay"></div>
+      <div class="why__text">
+        <p class="why__eyebrow">¿POR QUÉ ELEGIRNOS?</p>
+        <h2>CUIDAMOS TUS PERTENENCIAS<br>COMO SI FUERAN <em>NUESTRAS</em></h2>
+        <p>Contamos con personal calificado y con experiencia desde hace 15 años, en las unidades contamos con
+          carretillas para traslado de muebles pesados y línea blanca, protegemos sus bienes con espumas para aislar los
+          muebles, líneas y mecate para asegurar la carga, los furgones cerrados de diferentes medidas.</p>
+      </div>
+      <ul class="why__icons">
+        <li><span><svg viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="3.5" />
+              <path d="M5 20c0-4 3-6 7-6s7 2 7 6" />
+            </svg></span>Personal<br>Calificado</li>
+        <li><span><svg viewBox="0 0 24 24">
+              <path d="M12 2 4 6v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6l-8-4Z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg></span>Materiales de<br>Protección</li>
+        <li><span><svg viewBox="0 0 24 24">
+              <path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z" />
+              <path d="M12 8v8M8 12h8" />
+            </svg></span>Unidades<br>Aseguradas</li>
+        <li><span><svg viewBox="0 0 24 24">
+              <path d="M4 5h16v11H9l-5 4V5Z" />
+              <path d="M8 9h8M8 12h5" />
+            </svg></span>Atención<br>Personalizada</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ FORMULARIO ============ -->
+  <section class="quote container" id="contacto">
+    <h2 class="title">SOLICITA TU COTIZACIÓN</h2>
+    <p class="quote__sub">Completa el formulario y te responderemos a la brevedad por WhatsApp.</p>
+
+    <form id="quoteForm" class="form" novalidate>
+      <div class="form__row">
+        <label>Nombre completo *
+          <input type="text" name="nombre" placeholder="Ej. Juan Pérez" required>
+        </label>
+        <label>Teléfono *
+          <span class="input-wa">
+            <input type="tel" name="telefono" placeholder="Ej. 8888-8888" required>
+            <svg viewBox="0 0 24 24">
+              <use href="#i-wa" />
+            </svg>
+          </span>
+        </label>
+      </div>
+      <div class="form__row">
+        <label>Dirección de origen *
+          <input type="text" name="origen" placeholder="¿Dónde recogemos tus pertenencias?" required>
+        </label>
+        <label>Dirección de destino *
+          <input type="text" name="destino" placeholder="¿A dónde trasladamos tus pertenencias?" required>
+        </label>
+      </div>
+      <div class="form__row">
+        <label>Fecha de la mudanza *
+          <span class="input-date">
+            <input type="text" name="fecha" id="fecha" placeholder="Seleccionar fecha" onfocus="this.type='date'"
+              onblur="if(!this.value)this.type='text'" required>
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7Zm-2 8h14v10H5V10Z" />
+            </svg>
+          </span>
+        </label>
+        <label>¿Cuántos ayudantes necesita? *
+          <select name="ayudantes" required>
+            <option>No</option>
+            <option>1 ayudante</option>
+            <option>2 ayudantes</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="consent">
+        <input type="checkbox" name="acepto" required>
+        <span>He leído y acepto la <a href="legal.html#privacidad" target="_blank">Política de Privacidad</a> y los <a
+            href="legal.html#terminos" target="_blank">Términos y Condiciones</a>, y autorizo el tratamiento de mis
+          datos para cotizar y coordinar el servicio.</span>
+      </label>
+
+      <button type="submit" class="btn btn--yellow btn--full">
+        <svg class="wa-ico" viewBox="0 0 24 24">
+          <use href="#i-wa" />
+        </svg>
+        ENVIAR SOLICITUD POR WHATSAPP
+      </button>
+      <p class="form__secure">
+        <svg viewBox="0 0 24 24">
+          <path d="M6 10V8a6 6 0 1 1 12 0v2h1v12H5V10h1Zm2 0h8V8a4 4 0 0 0-8 0v2Z" />
+        </svg>
+        Tu información está segura con nosotros.
+      </p>
+    </form>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer__inner container">
+      <a href="#inicio" class="footer__logo">
+        <img src="img/logo.png" alt="Logo">
+      </a>
+      <div class="footer__col">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.250.2 2.450.6 3.600a1 1 0 0 1-.25 1L6.600 10.800Z" />
+        </svg>
+        <div><small>CONTÁCTANOS</small><strong>8669 0355</strong><span>Abierto las 24 horas</span></div>
+      </div>
+      <div class="footer__col">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5Z" />
+        </svg>
+        <div><small>UBICACIÓN</small><span class="plain">Todo el país</span></div>
+      </div>
+      <div class="footer__col">
+        <svg viewBox="0 0 24 24">
+          <use href="#i-wa" />
+        </svg>
+        <div><small>ESCRÍBENOS</small><strong>8669 0355</strong><span>WhatsApp</span></div>
+      </div>
+      <div class="footer__col footer__social">
+        <div><small>SÍGUENOS</small>
+          <div class="social">
+            <a href="#" aria-label="Facebook" class="fb"><svg viewBox="0 0 24 24">
+                <path d="M14 8V6.500c0-.7.300-1 1-1h2V2h-3a4 4 0 0 0-4 4v2H8v3.500h2V22h4v-10.500h2.800L17 8h-3Z" />
+              </svg></a>
+            <a href="#" aria-label="Instagram" class="ig"><svg viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2" />
+                <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" />
+                <circle cx="17.200" cy="6.800" r="1.200" />
+              </svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="footer__copy container">
+      <a href="legal.html#privacidad">Política de Privacidad</a>
+      <a href="legal.html#terminos">Términos y Condiciones</a>
+      <a href="legal.html#cookies">Cookies</a>
+      <a href="#" data-cookies>Configurar cookies</a>
+      © 2024 Transporte &amp; Mudanzas Denis. Todos los derechos reservados.
+    </p>
+  </footer>
+
+  <!-- WhatsApp flotante -->
+  <a href="https://wa.me/50686690355" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24">
+      <use href="#i-wa" />
+    </svg>
+  </a>
+
+  <!-- Iconos SVG reutilizables -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-wa" viewBox="0 0 24 24">
+      <path fill="currentColor"
+        d="M12 2a9.900 9.900 0 0 0-8.500 14.900L2 22l5.300-1.400A10 10 0 1 0 12 2Zm5.800 14.200c-.25.700-1.400 1.300-2 1.350-.5.050-1.100.2-3.700-.8-3.100-1.300-5.100-4.400-5.250-4.600-.15-.2-1.250-1.650-1.250-3.150s.8-2.250 1.050-2.550c.3-.3.600-.35.800-.35h.6c.2 0 .45-.05.700.5l.95 2.300c.1.200.15.400 0 .65-.1.250-.2.400-.4.600l-.55.650c-.2.200-.4.400-.2.800.2.350.95 1.550 2.050 2.500 1.400 1.250 2.600 1.650 2.950 1.800.35.150.55.150.75-.1.200-.25.900-1.050 1.150-1.400.25-.35.450-.3.800-.2l2.200 1.050c.35.150.6.250.7.400.1.150.1.800-.15 1.500Z" />
+    </symbol>
+    <symbol id="i-g" viewBox="0 0 24 24">
+      <path fill="#4285F4"
+        d="M22.500 12.200c0-.8-.1-1.500-.2-2.200H12v4.300h5.900a5 5 0 0 1-2.200 3.300v2.700h3.500c2.100-1.900 3.300-4.700 3.300-8.100Z" />
+      <path fill="#34A853"
+        d="M12 23c3 0 5.400-1 7.200-2.700l-3.500-2.700c-1 .65-2.200 1-3.700 1-2.800 0-5.300-1.900-6.100-4.500H2.300v2.800A11 11 0 0 0 12 23Z" />
+      <path fill="#FBBC05" d="M5.900 14.100a6.600 6.600 0 0 1 0-4.200V7.100H2.300a11 11 0 0 0 0 9.800l3.600-2.800Z" />
+      <path fill="#EA4335"
+        d="M12 5.400c1.600 0 3 .55 4.100 1.600l3.100-3.100A11 11 0 0 0 2.300 7.100l3.600 2.800C6.700 7.300 9.200 5.400 12 5.400Z" />
+    </symbol>
+  </svg>
+
+  <script src="script.js"></script>
+  <script src="cookies.js"></script>
+</body>
+
+</html>
