@@ -188,7 +188,7 @@
    --legal-w:     ancho máximo de toda la sección (más grande = márgenes laterales más chicos)
    --legal-texto: ancho máximo del texto dentro de cada documento */
 :root {
-  --legal-w: 1600px;
+  --legal-w: 1800px;
   --legal-texto: 96ch;
 }
 
