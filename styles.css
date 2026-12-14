@@ -2251,15 +2251,15 @@ html {
 }
 
 
-/* ============ LÍNEA DEL CAMIÓN ARRIBA DEL MENÚ ============ */
+/* ============ LÍNEA DEL CAMIÓN ABAJO DEL MENÚ ============ */
 .topbar {
   display: flex;
   flex-direction: column;
 }
 
 .ruta {
-  order: -1;
-  margin-top: 4px;
+  order: 1;
+  margin-top: 0;
 }
 
 .hero__content {
