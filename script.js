@@ -143,7 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const d = Object.fromEntries(new FormData(form));
     const msg =
-      `Hola, quiero solicitar una cotización de mudanza:
+`Hola, quiero solicitar una cotización de mudanza:
 
 *Nombre:* ${d.nombre}
 *Teléfono:* ${d.telefono}
@@ -158,43 +158,89 @@ Acepto la Política de Privacidad y los Términos y Condiciones.`;
   form.addEventListener('input', e => e.target.classList.remove('error'));
 });
 
-/* ---------- Carrusel de reseñas ---------- */
+/* ---------- Carrusel de reseñas (automático, de derecha a izquierda) ---------- */
 document.addEventListener('DOMContentLoaded', () => {
   const pista = document.getElementById('gPista');
   if (!pista) return;
   const puntos = document.getElementById('gPuntos');
+  const caja = pista.parentElement;
   const cards = [...pista.children];
+  const total = cards.length;
+  const ESPERA = 4000; // milisegundos entre cada movimiento
+  let timer, tocando = false;
+
+  /* Copias al final para que el ciclo no tenga que devolverse */
+  cards.forEach(c => {
+    const copia = c.cloneNode(true);
+    copia.setAttribute('aria-hidden', 'true');
+    copia.inert = true;
+    pista.appendChild(copia);
+  });
 
   const paso = () => cards[1].offsetLeft - cards[0].offsetLeft;
-  const ultimo = () => Math.max(0, cards.length - Math.round((pista.clientWidth + 20) / paso()));
   const actual = () => Math.round(pista.scrollLeft / paso());
+  const saltar = i => pista.scrollTo({ left: i * paso(), behavior: 'instant' });
   const ir = i => pista.scrollTo({ left: i * paso(), behavior: 'smooth' });
 
-  const marcar = () => [...puntos.children].forEach((p, n) => p.classList.toggle('active', n === actual()));
+  function mover(dir) {
+    let i = actual();
+    if (dir > 0 && i >= total) { i -= total; saltar(i); }
+    if (dir < 0 && i <= 0) { i += total; saltar(i); }
+    ir(i + dir);
+  }
 
-  function preparar() {
-    puntos.innerHTML = '';
-    for (let i = 0; i <= ultimo(); i++) {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.setAttribute('aria-label', 'Ir a la posición ' + (i + 1));
-      b.addEventListener('click', () => ir(i));
-      puntos.appendChild(b);
-    }
-    marcar();
-    /* "Leer más" solo aparece si el texto no cabe */
-    cards.forEach(c => {
+  const flechaAtras = caja.querySelector('.gslider__flecha--prev');
+  function marcar() {
+    const pos = actual() % total;
+    [...puntos.children].forEach((p, n) => p.classList.toggle('active', n === pos));
+    /* La flecha de volver se oculta en la primera opinión */
+    flechaAtras.style.visibility = pos === 0 ? 'hidden' : 'visible';
+  }
+
+  /* Se detiene mientras alguien está leyendo */
+  const enPausa = () =>
+    tocando || document.hidden ||
+    (matchMedia('(hover: hover)').matches && caja.matches(':hover')) ||
+    caja.querySelector(':focus-visible, .abierta');
+  const reiniciar = () => {
+    clearInterval(timer);
+    timer = setInterval(() => { if (!enPausa()) mover(1); }, ESPERA);
+  };
+
+  /* "Leer más" solo aparece si el texto no cabe */
+  function revisarTextos() {
+    pista.querySelectorAll('.gcard:not(.abierta)').forEach(c => {
       const t = c.querySelector('.gcard__texto');
-      if (!c.classList.contains('abierta')) c.querySelector('.gcard__mas').hidden = t.scrollHeight <= t.clientHeight + 1;
+      c.querySelector('.gcard__mas').hidden = t.scrollHeight <= t.clientHeight + 1;
+    });
+  }
+  function cerrarTodas() {
+    pista.querySelectorAll('.gcard.abierta').forEach(c => {
+      c.classList.remove('abierta');
+      c.querySelector('.gcard__mas').textContent = 'Leer más';
     });
   }
 
-  document.querySelector('.gslider__flecha--prev').addEventListener('click', () => ir(actual() <= 0 ? ultimo() : actual() - 1));
-  document.querySelector('.gslider__flecha--next').addEventListener('click', () => ir(actual() >= ultimo() ? 0 : actual() + 1));
-  cards.forEach(c => c.querySelector('.gcard__mas').addEventListener('click', e => {
-    e.target.textContent = c.classList.toggle('abierta') ? 'Ocultar' : 'Leer más';
-  }));
+  cards.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Ver reseña ' + (i + 1));
+    b.addEventListener('click', () => { cerrarTodas(); ir(i); reiniciar(); });
+    puntos.appendChild(b);
+  });
+
+  caja.querySelector('.gslider__flecha--prev').addEventListener('click', () => { cerrarTodas(); mover(-1); reiniciar(); });
+  caja.querySelector('.gslider__flecha--next').addEventListener('click', () => { cerrarTodas(); mover(1); reiniciar(); });
+  pista.addEventListener('click', e => {
+    const boton = e.target.closest('.gcard__mas');
+    if (boton) boton.textContent = boton.closest('.gcard').classList.toggle('abierta') ? 'Ocultar' : 'Leer más';
+  });
+  pista.addEventListener('touchstart', () => { tocando = true; cerrarTodas(); }, { passive: true });
+  ['touchend', 'touchcancel'].forEach(ev => pista.addEventListener(ev, () => { tocando = false; reiniciar(); }));
   pista.addEventListener('scroll', marcar, { passive: true });
-  window.addEventListener('resize', preparar);
-  preparar();
+  window.addEventListener('resize', () => { saltar(actual() % total); revisarTextos(); marcar(); });
+
+  revisarTextos();
+  marcar();
+  reiniciar();
 });
