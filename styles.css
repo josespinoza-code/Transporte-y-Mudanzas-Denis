@@ -1147,38 +1147,59 @@ button {
   }
 
   .carousel {
-    padding-left: 56px;
-    padding-right: 56px;
+    max-width: 1500px; /* caben 4 tarjetas de 350px en una fila */
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  /* En computadora se muestran las 4 tarjetas a la vez (sin desplazamiento).
+     Si la pantalla es angosta, pasan a una segunda fila, centradas. */
+  .carousel__viewport {
+    overflow: visible;
+  }
+
+  .carousel__track {
+    flex-wrap: wrap;
+    justify-content: center;
+    transform: none !important;
+    transition: none;
+  }
+
+  .dots {
+    display: none;
   }
 
   .carousel__track {
     gap: 16px;
   }
 
+  /* Tarjetas con el mismo tamaño que en la vista móvil */
   .vehicle {
-    flex: 0 0 calc((100% - 48px) / 4);
+    flex: 0 0 350px;
+    width: 350px;
   }
 
   .vehicle img {
-    height: 150px;
+    height: 200px;
   }
 
   .vehicle__body {
-    padding: 12px 14px 16px;
+    padding: 14px 16px 18px;
   }
 
   .vehicle h3 {
-    font-size: 14px;
+    font-size: 16px;
     margin-bottom: 8px;
   }
 
   .vehicle__spec,
   .vehicle p {
-    font-size: 12.5px;
+    font-size: 14px;
+    line-height: 1.55;
   }
 
   .vehicle__spec {
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
 
   .carousel__btn {
