@@ -143,7 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const d = Object.fromEntries(new FormData(form));
     const msg =
-`Hola, quiero solicitar una cotización de mudanza:
+      `Hola, quiero solicitar una cotización de mudanza:
 
 *Nombre:* ${d.nombre}
 *Teléfono:* ${d.telefono}
@@ -156,4 +156,45 @@ Acepto la Política de Privacidad y los Términos y Condiciones.`;
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
   });
   form.addEventListener('input', e => e.target.classList.remove('error'));
+});
+
+/* ---------- Carrusel de reseñas ---------- */
+document.addEventListener('DOMContentLoaded', () => {
+  const pista = document.getElementById('gPista');
+  if (!pista) return;
+  const puntos = document.getElementById('gPuntos');
+  const cards = [...pista.children];
+
+  const paso = () => cards[1].offsetLeft - cards[0].offsetLeft;
+  const ultimo = () => Math.max(0, cards.length - Math.round((pista.clientWidth + 20) / paso()));
+  const actual = () => Math.round(pista.scrollLeft / paso());
+  const ir = i => pista.scrollTo({ left: i * paso(), behavior: 'smooth' });
+
+  const marcar = () => [...puntos.children].forEach((p, n) => p.classList.toggle('active', n === actual()));
+
+  function preparar() {
+    puntos.innerHTML = '';
+    for (let i = 0; i <= ultimo(); i++) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Ir a la posición ' + (i + 1));
+      b.addEventListener('click', () => ir(i));
+      puntos.appendChild(b);
+    }
+    marcar();
+    /* "Leer más" solo aparece si el texto no cabe */
+    cards.forEach(c => {
+      const t = c.querySelector('.gcard__texto');
+      if (!c.classList.contains('abierta')) c.querySelector('.gcard__mas').hidden = t.scrollHeight <= t.clientHeight + 1;
+    });
+  }
+
+  document.querySelector('.gslider__flecha--prev').addEventListener('click', () => ir(actual() <= 0 ? ultimo() : actual() - 1));
+  document.querySelector('.gslider__flecha--next').addEventListener('click', () => ir(actual() >= ultimo() ? 0 : actual() + 1));
+  cards.forEach(c => c.querySelector('.gcard__mas').addEventListener('click', e => {
+    e.target.textContent = c.classList.toggle('abierta') ? 'Ocultar' : 'Leer más';
+  }));
+  pista.addEventListener('scroll', marcar, { passive: true });
+  window.addEventListener('resize', preparar);
+  preparar();
 });
