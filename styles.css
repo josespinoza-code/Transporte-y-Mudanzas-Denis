@@ -2613,3 +2613,38 @@ html {
     height: 60px;
   }
 }
+
+/* Aviso de cookies y página legal en pantallas pequeñas */
+@media (max-width: 600px),
+(orientation: landscape) and (max-height: 500px) {
+  .cookies {
+    left: 8px;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    padding: 14px;
+    font-size: 12px;
+    max-height: calc(100vh - 16px);
+  }
+
+  .cookies h2 {
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+}
+
+@media (max-width: 600px) {
+  .cookies {
+    width: calc(100vw - 16px);
+  }
+
+  .legal h1 {
+    font-size: 28px;
+  }
+
+  .legal__titulo {
+    padding-top: 28px;
+  }
+
+  .legal__titulo nav {
+    gap: 12px 18px;
+  }
+}
