@@ -978,29 +978,111 @@ button {
 
 /* ============ WHATSAPP FLOTANTE ============ */
 .wa-float {
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  z-index: 100;
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  background: #1aa748;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-  transition: transform 0.2s;
+ position: fixed;
+ right: 18px;
+ bottom: 18px;
+ z-index: 100;
+ display: inline-flex;
+ align-items: center;
+ gap: 8px;
+ height: 54px;
+ padding: 0 20px 0 14px;
+ border-radius: 999px;
+ background: #1aa748;
+ color: #fff;
+ font-family: inherit;
+ font-size: 16px;
+ font-weight: 700;
+ letter-spacing: 0.2px;
+ text-decoration: none;
+ box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+ transition: transform 0.2s, box-shadow 0.2s;
+ animation: wa-pulse 2.4s infinite;
 }
 
 .wa-float:hover {
-  transform: scale(1.08);
+  transform: scale(1.05);
+  background: #148c3b;
 }
 
 .wa-float svg {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
   fill: #fff;
   color: #fff;
+}
+
+.wa-float span {
+  line-height: 1;
+}
+
+@keyframes wa-pulse {
+  0%   { box-shadow: 0 6px 18px rgba(0,0,0,.35), 0 0 0 0 rgba(37,211,102,.55); }
+  70%  { box-shadow: 0 6px 18px rgba(0,0,0,.35), 0 0 0 16px rgba(37,211,102,0); }
+  100% { box-shadow: 0 6px 18px rgba(0,0,0,.35), 0 0 0 0 rgba(37,211,102,0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-float { animation: none; }
+}
+
+/* Whatsapp flotante animacion de entrada */
+.wa-float {
+  animation: wa-in 0.6s ease-out backwards, wa-pulse 2.4s 1.2s infinite;
+  transition: transform 0.2s, background 0.2s, padding 0.45s ease;
+}
+
+@keyframes wa-in {
+  from { opacity: 0; transform: translateY(24px) scale(0.9); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.wa-float.wa-collapsible {
+  gap: 0;
+  padding: 0 11px;
+}
+
+.wa-float.wa-collapsible span {
+  max-width: 0;
+  margin-left: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-width 0.45s ease, margin-left 0.45s ease, opacity 0.3s ease;
+}
+
+.wa-float.wa-collapsible.is-open {
+  padding: 0 20px 0 11px;
+}
+
+.wa-float.wa-collapsible.is-open span {
+  max-width: 140px;
+  margin-left: 8px;
+  opacity: 1;
+}
+
+@media (max-width: 760px) {
+  .wa-float.wa-collapsible {
+    padding: 0 10px;
+  }
+
+  .wa-float.wa-collapsible.is-open {
+    padding: 0 16px 0 10px;
+  }
+
+  .wa-float.wa-collapsible.is-open span {
+    margin-left: 6px;
+  }
+}
+
+/* Sin animaciones si el usuario lo prefiere */
+@media (prefers-reduced-motion: reduce) {
+  .wa-float,
+  .wa-float.wa-collapsible,
+  .wa-float.wa-collapsible span {
+    animation: none;
+    transition: none;
+  }
 }
 
 /* ============ ESCRITORIO: ancho moderado con márgenes ============ */
@@ -1474,18 +1556,6 @@ button {
   .footer__copy {
     font-size: 11px;
     margin-top: 8px;
-  }
-
-  .wa-float {
-    width: 64px;
-    height: 64px;
-    right: 24px;
-    bottom: 24px;
-  }
-
-  .wa-float svg {
-    width: 38px;
-    height: 38px;
   }
 }
 
@@ -2508,3 +2578,4 @@ html {
   }
 
 }
+
