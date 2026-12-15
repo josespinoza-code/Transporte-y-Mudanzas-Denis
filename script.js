@@ -143,7 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const d = Object.fromEntries(new FormData(form));
     const msg =
-`Hola, quiero solicitar una cotización de mudanza:
+      `Hola, quiero solicitar una cotización de mudanza:
 
 *Nombre:* ${d.nombre}
 *Teléfono:* ${d.telefono}
@@ -243,4 +243,39 @@ document.addEventListener('DOMContentLoaded', () => {
   revisarTextos();
   marcar();
   reiniciar();
+});
+
+/* Boton Whatsapp flotante muestra la palabra al abrir y luego se oculta  */
+document.addEventListener('DOMContentLoaded', () => {
+  const btn = document.querySelector('.wa-float');
+  if (!btn) return;
+  let timer;
+
+  function abrir() {
+    clearTimeout(timer);
+    btn.classList.add('is-open');
+  }
+
+  function cerrarEn(ms) {
+    clearTimeout(timer);
+    timer = setTimeout(() => btn.classList.remove('is-open'), ms);
+  }
+
+  //Al cargar la pagina: abierto 4.5 segundos y luego se oculta
+  btn.classList.add('wa-collapsible', 'is-open');
+  cerrarEn(4500);
+
+  //Computadora: al pasar el mouse 
+  btn.addEventListener('mouseenter', abrir);
+  btn.addEventListener('mouseleave', () => cerrarEn(800));
+
+  //Teclado
+  btn.addEventListener('focus', abrir);
+  btn.addEventListener('blur', () => cerrarEn(800));
+
+  //Clic o toque 
+  btn.addEventListener('click', () => {
+    abrir();
+    cerrarEn(4000);
+  });
 });
