@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /legal.html
 
-Sitemap: https://www.TUDOMINIO.com/sitemap.xml
+Sitemap: https://josespinoza-code.github.io/Transporte-y-Mudanzas-Denis/sitemap.xml
