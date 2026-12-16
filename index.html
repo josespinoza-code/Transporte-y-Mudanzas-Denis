@@ -37,6 +37,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 
+  <!-- Datos estructurados para que los buscadores identifiquen el negocio. -->
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -329,14 +330,14 @@
   <section class="gallery container">
     <h2 class="title">GALERÍA DE TRABAJOS</h2>
     <div class="gallery__grid">
-      <img src="https://picsum.photos/seed/galeria1/400/300" alt="Mudanza residencial en Costa Rica" loading="lazy">
+      <img src="img/galeria1.jpg" alt="Mudanza residencial en Costa Rica" loading="lazy">
       <img src="https://picsum.photos/seed/galeria2/400/300" alt="Carga de muebles en furgón cerrado" loading="lazy">
       <img src="https://picsum.photos/seed/galeria3/400/300" alt="Embalaje profesional de muebles" loading="lazy">
       <img src="https://picsum.photos/seed/galeria4/400/300" alt="Mudanza comercial de oficina" loading="lazy">
       <img src="https://picsum.photos/seed/galeria5/400/300" alt="Traslado de línea blanca con carretilla"
         loading="lazy">
     </div>
-    <a href="#" class="btn btn--navy btn--sm">
+    <a href="#" class="btn btn--navy btn--sm" id="verMasFotos" role="button" aria-haspopup="dialog">
       <svg viewBox="0 0 24 24">
         <path
           d="M9 4 7.5 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.5L15 4H9Zm3 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z" />
@@ -344,6 +345,38 @@
       VER MÁS FOTOS
     </a>
   </section>
+
+  <!-- ============ MODAL GALERÍA ============ -->
+  <div class="gmodal" id="gModal" role="dialog" aria-modal="true" aria-labelledby="gModalTitulo" hidden>
+    <div class="gmodal__panel">
+      <header class="gmodal__head">
+        <h3 id="gModalTitulo">MÁS FOTOS DE NUESTROS TRABAJOS</h3>
+        <button type="button" class="gmodal__cerrar" id="gModalCerrar" aria-label="Cerrar galería">&times;</button>
+      </header>
+      <div class="gmodal__grid">
+        <img src="https://picsum.photos/seed/galeria6/800/600" alt="Equipo cargando el camión" loading="lazy">
+        <img src="https://picsum.photos/seed/galeria7/800/600" alt="Mudanza de apartamento" loading="lazy">
+        <img src="https://picsum.photos/seed/galeria8/800/600" alt="Protección de muebles con plástico" loading="lazy">
+        <img src="https://picsum.photos/seed/galeria9/800/600" alt="Traslado de electrodomésticos" loading="lazy">
+        <img src="https://picsum.photos/seed/galeria10/800/600" alt="Mudanza en zona residencial" loading="lazy">
+        <img src="https://picsum.photos/seed/galeria11/800/600" alt="Descarga en destino" loading="lazy">
+        <img src="https://picsum.photos/seed/galeria12/800/600" alt="Armado de muebles" loading="lazy">
+        <img src="https://picsum.photos/seed/galeria13/800/600" alt="Mudanza de bodega" loading="lazy">
+        <img src="https://picsum.photos/seed/galeria14/800/600" alt="Entrega final del servicio" loading="lazy">
+      </div>
+    </div>
+  </div>
+
+  <!-- Visor de foto ampliada -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+    <button type="button" class="lightbox__cerrar" aria-label="Cerrar foto">&times;</button>
+    <button type="button" class="lightbox__flecha lightbox__flecha--prev" aria-label="Foto anterior">&#10094;</button>
+    <figure>
+      <img src="" alt="">
+      <figcaption></figcaption>
+    </figure>
+    <button type="button" class="lightbox__flecha lightbox__flecha--next" aria-label="Foto siguiente">&#10095;</button>
+  </div>
 
   <!-- ============ OPINIONES ============ -->
   <section class="reviews container" id="opiniones">
@@ -618,6 +651,7 @@
   </a>
 
   <!-- Iconos SVG reutilizables -->
+  <!-- Biblioteca de iconos SVG: se reutiliza en botones y enlaces. -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-wa" viewBox="0 0 24 24">
       <path fill="currentColor"
@@ -634,6 +668,7 @@
     </symbol>
   </svg>
 
+  <!-- Interacciones principales y gestión del consentimiento de cookies. -->
   <script src="script.js"></script>
   <script src="cookies.js"></script>
 </body>

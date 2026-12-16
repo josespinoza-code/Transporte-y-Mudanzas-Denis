@@ -279,3 +279,73 @@ document.addEventListener('DOMContentLoaded', () => {
     cerrarEn(4000);
   });
 });
+
+/* ---------- Galería: modal con más fotos + visor de foto ampliada ---------- */
+document.addEventListener('DOMContentLoaded', () => {
+  const botonMas = document.getElementById('verMasFotos');
+  const modal = document.getElementById('gModal');
+  const visor = document.getElementById('lightbox');
+  if (!botonMas || !modal || !visor) return;
+
+  const fotos = [...document.querySelectorAll('.gallery__grid img, .gmodal__grid img')];
+  const imgVisor = visor.querySelector('img');
+  const pie = visor.querySelector('figcaption');
+  let actual = 0, ultimoFoco = null;
+
+  const bloquear = () => document.body.classList.toggle('sin-scroll', !modal.hidden || !visor.hidden);
+
+  function abrirModal() {
+    ultimoFoco = document.activeElement;
+    modal.hidden = false;
+    bloquear();
+    document.getElementById('gModalCerrar').focus();
+  }
+  function cerrarModal() {
+    modal.hidden = true;
+    bloquear();
+    if (ultimoFoco) ultimoFoco.focus();
+  }
+  function mostrar(i) {
+    actual = (i + fotos.length) % fotos.length;
+    imgVisor.src = fotos[actual].currentSrc || fotos[actual].src;
+    imgVisor.alt = fotos[actual].alt;
+    pie.textContent = fotos[actual].alt;
+  }
+  function abrirVisor(i) {
+    mostrar(i);
+    visor.hidden = false;
+    bloquear();
+    visor.querySelector('.lightbox__cerrar').focus();
+  }
+  function cerrarVisor() {
+    visor.hidden = true;
+    bloquear();
+  }
+
+  botonMas.addEventListener('click', e => { e.preventDefault(); abrirModal(); });
+  document.getElementById('gModalCerrar').addEventListener('click', cerrarModal);
+  modal.addEventListener('click', e => { if (e.target === modal) cerrarModal(); });
+
+  fotos.forEach((f, i) => f.addEventListener('click', () => abrirVisor(i)));
+
+  visor.querySelector('.lightbox__cerrar').addEventListener('click', cerrarVisor);
+  visor.querySelector('.lightbox__flecha--prev').addEventListener('click', () => mostrar(actual - 1));
+  visor.querySelector('.lightbox__flecha--next').addEventListener('click', () => mostrar(actual + 1));
+  visor.addEventListener('click', e => { if (e.target === visor) cerrarVisor(); });
+
+  document.addEventListener('keydown', e => {
+    if (!visor.hidden) {
+      if (e.key === 'Escape') cerrarVisor();
+      if (e.key === 'ArrowLeft') mostrar(actual - 1);
+      if (e.key === 'ArrowRight') mostrar(actual + 1);
+    } else if (!modal.hidden && e.key === 'Escape') cerrarModal();
+  });
+
+  /* Deslizar en el celular */
+  let x0 = 0;
+  visor.addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
+  visor.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) mostrar(actual + (dx < 0 ? 1 : -1));
+  });
+});

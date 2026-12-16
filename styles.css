@@ -1,3 +1,10 @@
+/* ==========================================================
+   ESTILOS DE TRANSPORTE & MUDANZAS DENIS
+   Organización: estilos generales primero y ajustes responsive
+   después. Los breakpoints se mantienen en orden de cascada
+   para conservar el diseño actual en escritorio, tablet y móvil.
+   ========================================================== */
+
 /* ============ VARIABLES ============ */
 :root {
   --navy: #061631;
@@ -22,6 +29,9 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -135,6 +145,7 @@ button {
 .hero {
   position: relative;
   min-height: 431px;
+  padding-top: 90px;
   color: #fff;
   background: var(--navy);
   overflow: hidden;
@@ -248,7 +259,7 @@ button {
 .hero__content {
   position: relative;
   z-index: 4;
-  padding-top: 14px;
+  padding-top: 48px;
   padding-bottom: 44px;
 }
 
@@ -359,13 +370,6 @@ button {
 
 .services .title {
   margin-bottom: 16px;
-}
-
-.services__grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 16px;
-  max-width: 840px;
 }
 
 .card {
@@ -569,6 +573,7 @@ button {
   object-fit: cover;
   border-radius: 6px;
   box-shadow: var(--shadow);
+  cursor: zoom-in;
 }
 
 .gallery .btn {
@@ -996,8 +1001,8 @@ button {
   letter-spacing: 0.2px;
   text-decoration: none;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-  transition: transform 0.2s, box-shadow 0.2s;
-  animation: wa-pulse 2.4s infinite;
+  transition: transform 0.2s, background 0.2s, padding 0.45s ease;
+  animation: wa-in 0.6s ease-out backwards, wa-pulse 2.4s 1.2s infinite;
 }
 
 .wa-float:hover {
@@ -1031,18 +1036,7 @@ button {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .wa-float {
-    animation: none;
-  }
-}
-
-/* Whatsapp flotante animacion de entrada */
-.wa-float {
-  animation: wa-in 0.6s ease-out backwards, wa-pulse 2.4s 1.2s infinite;
-  transition: transform 0.2s, background 0.2s, padding 0.45s ease;
-}
-
+/* Animación de entrada y pulso del botón flotante de WhatsApp. */
 @keyframes wa-in {
   from {
     opacity: 0;
@@ -1078,6 +1072,7 @@ button {
   opacity: 1;
 }
 
+/* Celulares y tabletas pequeñas: navegación y contenido en columna. */
 @media (max-width: 760px) {
   .wa-float.wa-collapsible {
     padding: 0 10px;
@@ -1104,6 +1099,7 @@ button {
 }
 
 /* ============ ESCRITORIO: ancho moderado con márgenes ============ */
+/* Escritorio: distribución amplia y tamaños principales. */
 @media (min-width: 1001px) {
 
   .container,
@@ -1144,6 +1140,7 @@ button {
   /* Hero */
   .hero {
     min-height: 580px;
+    padding-top: 104px;
   }
 
   .header {
@@ -1180,7 +1177,7 @@ button {
   }
 
   .hero__content {
-    padding-top: 24px;
+    padding-top: 56px;
     padding-bottom: 56px;
   }
 
@@ -1578,6 +1575,7 @@ button {
   }
 }
 
+/* Escritorio compacto: ajustes para anchos intermedios. */
 @media (min-width: 1001px) and (max-width: 1180px) {
   .hero h1 {
     font-size: 60px;
@@ -1603,6 +1601,7 @@ button {
 }
 
 /* ============ RESPONSIVE ============ */
+/* Tablet y pantallas medianas: se reducen columnas y espacios. */
 @media (max-width: 1000px) {
   .nav {
     gap: 16px;
@@ -1610,11 +1609,6 @@ button {
 
   .header__wa strong {
     font-size: 17px;
-  }
-
-  .services__grid {
-    grid-template-columns: repeat(3, 1fr);
-    max-width: 640px;
   }
 
   .perks {
@@ -1650,6 +1644,7 @@ button {
 
 }
 
+/* Celulares y tabletas pequeñas: navegación y contenido en columna. */
 @media (max-width: 760px) {
   .burger {
     display: flex;
@@ -1700,10 +1695,6 @@ button {
   .hero__badges {
     flex-wrap: wrap;
     gap: 16px;
-  }
-
-  .services__grid {
-    grid-template-columns: repeat(2, 1fr);
   }
 
   .gallery__grid {
@@ -1767,6 +1758,7 @@ button {
 
 }
 
+/* Celulares: tamaños y distribución para pantallas estrechas. */
 @media (max-width: 480px) {
   .vehicle {
     flex: 0 0 100%;
@@ -1865,6 +1857,7 @@ button {
   text-align: center;
 }
 
+/* Ajustes progresivos antes del punto de quiebre de tablet. */
 @media (max-width: 1180px) {
   .service {
     --img-h: 130px;
@@ -1876,6 +1869,7 @@ button {
   }
 }
 
+/* Tablet y pantallas medianas: se reducen columnas y espacios. */
 @media (max-width: 1000px) {
   .services__grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1884,6 +1878,7 @@ button {
 }
 
 /* Celular: icono centrado y título centrado debajo */
+/* Celulares y tabletas pequeñas: navegación y contenido en columna. */
 @media (max-width: 760px) {
   .services__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1905,6 +1900,7 @@ button {
   }
 }
 
+/* Celulares pequeños: correcciones para anchos reducidos. */
 @media (max-width: 440px) {
   .services__grid {
     grid-template-columns: 1fr;
@@ -1926,6 +1922,7 @@ button {
 }
 
 /* ============ FLOTA: CELULAR Y TABLET ============ */
+/* Tablet y pantallas medianas: se reducen columnas y espacios. */
 @media (max-width: 1000px) {
   .carousel {
     padding-left: 20px;
@@ -1973,6 +1970,7 @@ button {
   }
 }
 
+/* Celulares: tamaños y distribución para pantallas estrechas. */
 @media (max-width: 480px) {
   .fleet {
     padding: 24px 0 20px;
@@ -1992,13 +1990,11 @@ button {
 }
 
 /* ============ BARRA FIJA + CAMIÓN DE AVANCE ============ */
-html {
-  scroll-padding-top: 90px;
-}
-
 .topbar {
   --p: 0;
   /* avance de la página: 0 a 1 (lo actualiza script.js) */
+  display: flex;
+  flex-direction: column;
   position: fixed;
   top: 0;
   left: 0;
@@ -2029,13 +2025,12 @@ html {
   height: 52px;
 }
 
-.hero {
-  padding-top: 90px;
-}
 
 .ruta {
   position: relative;
+  order: 1;
   height: 28px;
+  margin-top: 0;
 }
 
 .ruta__linea {
@@ -2090,12 +2085,8 @@ html {
   stroke-width: 2;
 }
 
-@media (min-width: 1001px) {
-  .hero {
-    padding-top: 104px;
-  }
-}
 
+/* Celulares y tabletas pequeñas: navegación y contenido en columna. */
 @media (max-width: 760px) {
   .topbar .nav {
     top: 100%;
@@ -2111,6 +2102,7 @@ html {
 
 /* La página legal (legal.html) tiene sus propios estilos en legal.css */
 
+/* Impresión: oculta controles que no pertenecen al documento impreso. */
 @media print {
 
   .cookies,
@@ -2214,37 +2206,16 @@ html {
 
 
 /* ============ LÍNEA DEL CAMIÓN ABAJO DEL MENÚ ============ */
-.topbar {
-  display: flex;
-  flex-direction: column;
-}
 
-.ruta {
-  order: 1;
-  margin-top: 0;
-}
-
-.hero__content {
-  padding-top: 48px;
-}
-
-@media (min-width: 1001px) {
-  .hero__content {
-    padding-top: 56px;
-  }
-}
 
 
 /* ============ FLOTA SIN FLECHAS EN COMPUTADORA ============ */
+/* Escritorio: distribución amplia y tamaños principales. */
 @media (min-width: 1001px) {
   .carousel__btn {
     display: none;
   }
 
-  .carousel {
-    padding-left: 24px;
-    padding-right: 24px;
-  }
 }
 
 /* ---------- Reseñas estilo Google en carrusel ---------- */
@@ -2427,12 +2398,14 @@ html {
   background: #222;
 }
 
+/* Tablet y pantallas medianas: se reducen columnas y espacios. */
 @media (max-width: 1000px) {
   .gcard {
     flex-basis: calc((100% - 20px) / 2);
   }
 }
 
+/* Celulares: componentes flotantes y avisos. */
 @media (max-width: 600px) {
   .gcard {
     flex-basis: 100%;
@@ -2448,14 +2421,6 @@ html {
 }
 
 /* ============ Ajustes para todos los dispositivos ============ */
-img {
-  max-width: 100%;
-}
-
-html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
 
 /* Tablet y pantallas medianas: menú de hamburguesa para que nada se apriete */
 @media (max-width: 1100px) {
@@ -2523,6 +2488,7 @@ html {
   }
 }
 
+/* Celulares y tabletas pequeñas: navegación y contenido en columna. */
 @media (max-width: 760px) {
   .hero__badges {
     display: grid;
@@ -2558,6 +2524,7 @@ html {
   }
 }
 
+/* Celulares pequeños: correcciones para anchos reducidos. */
 @media (max-width: 440px) {
   .why__icons {
     grid-template-columns: repeat(2, 1fr);
@@ -2566,6 +2533,7 @@ html {
 }
 
 /* Celular acostado */
+/* Celulares en horizontal con poca altura disponible. */
 @media (orientation: landscape) and (max-height: 500px) {
   .hero {
     min-height: 0;
@@ -2593,6 +2561,7 @@ html {
   }
 }
 
+/* Celulares: componentes flotantes y avisos. */
 @media (max-width: 600px) {
   .cookies {
     width: calc(100vw - 16px);
@@ -2603,6 +2572,7 @@ html {
 /* Footer ajuste (celular, tablet y computadora) */
 
 /* Celular y tablet: */
+/* Tablet y pantallas medianas: se reducen columnas y espacios. */
 @media (max-width: 1000px) {
   .footer {
     padding: 26px 0 10px;
@@ -2708,6 +2678,7 @@ html {
 }
 
 /* Computadora: */
+/* Escritorio: distribución amplia y tamaños principales. */
 @media (min-width: 1001px) {
   .footer__inner {
     grid-template-columns: repeat(5, auto);
@@ -2722,4 +2693,105 @@ html {
     padding-top: 14px;
     border-top: 1px solid rgba(255, 255, 255, 0.12);
   }
+}
+
+/* ============ GALERÍA: MODAL Y VISOR ============ */
+.gmodal, .lightbox {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 22, 49, 0.88);
+  z-index: 1000;
+  padding: 16px;
+}
+.gmodal[hidden], .lightbox[hidden] { display: none; }
+.lightbox { z-index: 1100; background: rgba(0, 0, 0, 0.92); }
+
+.gmodal__panel {
+  background: var(--white);
+  border-radius: 12px;
+  width: min(900px, 100%);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.gmodal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid #d8dce5;
+}
+.gmodal__head h3 { font-size: 15px; color: var(--navy); }
+.gmodal__cerrar, .lightbox__cerrar {
+  background: none;
+  border: 0;
+  font-size: 32px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--navy);
+}
+.gmodal__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 16px;
+  overflow-y: auto;
+}
+.gmodal__grid img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: zoom-in;
+  box-shadow: var(--shadow);
+  transition: transform .2s;
+}
+.gmodal__grid img:hover { transform: scale(1.03); }
+
+.lightbox figure {
+  max-width: min(1000px, 86vw);
+  text-align: center;
+  color: #fff;
+}
+.lightbox figure img {
+  max-width: 100%;
+  max-height: 80vh;
+  border-radius: 8px;
+}
+.lightbox figcaption { margin-top: 10px; font-size: 14px; }
+.lightbox__cerrar {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  color: #fff;
+  font-size: 40px;
+}
+.lightbox__flecha {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin: 0 10px;
+}
+.lightbox__flecha:hover { background: rgba(255, 255, 255, 0.3); }
+
+body.sin-scroll { overflow: hidden; }
+
+/* Galería móvil: cuadrícula compacta y controles inferiores. */
+@media (max-width: 700px) {
+  .gmodal__grid { grid-template-columns: repeat(2, 1fr); }
+  .gmodal__grid img { height: 120px; }
+  .lightbox__flecha { position: absolute; bottom: 20px; margin: 0; }
+  .lightbox__flecha--prev { left: calc(50% - 56px); }
+  .lightbox__flecha--next { right: calc(50% - 56px); }
 }
