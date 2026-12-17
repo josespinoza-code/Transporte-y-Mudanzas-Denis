@@ -13,7 +13,7 @@
   caja.setAttribute('aria-label', 'Preferencias de cookies');
   caja.innerHTML = `
     <h2>Uso de cookies</h2>
-    <p>Usamos solo lo necesario para que el sitio funcione y recordar su elección. La analítica y la publicidad se activan únicamente si usted las acepta. <a href="legal.html#cookies">Más información</a></p>
+    <p>Usamos solo lo necesario para que el sitio funcione y recordar su elección. La analítica y la publicidad se activan únicamente si usted las acepta. <a href="legal.html#cookies">Más información sobre cookies</a></p>
     <div class="cookies__opciones" hidden>
       <label><input type="checkbox" checked disabled> Necesarias (siempre activas)</label>
       <label><input type="checkbox" name="analitica"> Analítica (hoy no se usa)</label>

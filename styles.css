@@ -2795,3 +2795,23 @@ body.sin-scroll { overflow: hidden; }
   .lightbox__flecha--prev { left: calc(50% - 56px); }
   .lightbox__flecha--next { right: calc(50% - 56px); }
 }
+
+/* Puntos con área táctil de 24px */
+:is(.hero__dots,.dots,.gslider__puntos){gap:0}
+:is(.hero__dots,.dots,.gslider__puntos) button{width:24px;height:24px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.hero__dots{right:21px;bottom:15px}
+.hero__dots button.active{background:none;transform:none}
+.hero__dots button::before{content:"";width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.5)}
+.hero__dots button.active::before{background:var(--yellow);transform:scale(1.2)}
+.dots button.active{background:none}
+.dots button::before{content:"";width:10px;height:10px;border-radius:50%;background:#8f9ab0}
+.dots button.active::before{background:var(--yellow)}
+
+/* Respeta la proporción de las imágenes con width y height en el HTML */
+:where(img){width:auto;height:auto}
+
+/* Respeta la proporción de las imágenes que tienen width y height en el HTML */
+:where(img) {
+  width: auto;
+  height: auto;
+}
