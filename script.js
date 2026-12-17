@@ -77,11 +77,57 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ---------- Menú móvil ---------- */
+  /* ---------- Menú móvil (menú lateral a la derecha) ---------- */
   const burger = document.getElementById('burger');
   const nav = document.getElementById('nav');
-  burger.addEventListener('click', () => nav.classList.toggle('open'));
-  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+  const escritorio = window.matchMedia('(min-width: 1101px)'); // coincide con @media (max-width: 1100px) del CSS
+
+  /* Fondo oscuro detrás del menú (se crea una sola vez) */
+  let backdrop = document.querySelector('.nav-backdrop');
+  if (!backdrop) {
+    backdrop = document.createElement('div');
+    backdrop.className = 'nav-backdrop';
+    backdrop.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(backdrop);
+  }
+
+  const menuAbierto = () => nav.classList.contains('open');
+
+  function toggleMenu(abrir) {
+    const estado = typeof abrir === 'boolean' ? abrir : !menuAbierto();
+    nav.classList.toggle('open', estado);
+    backdrop.classList.toggle('open', estado);
+    burger.setAttribute('aria-expanded', String(estado));
+    document.body.classList.toggle('sin-scroll', estado);
+  }
+
+  toggleMenu(false);
+
+  burger.addEventListener('click', () => toggleMenu());
+
+  /* Tocar fuera del menú: el fondo oscuro o cualquier zona de la página */
+  document.addEventListener('click', e => {
+    if (!menuAbierto()) return;
+    if (nav.contains(e.target) || burger.contains(e.target)) return;
+    toggleMenu(false);
+  });
+
+  /* Tocar un enlace del menú */
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+
+  /* Escape */
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menuAbierto()) {
+      toggleMenu(false);
+      burger.focus();
+    }
+  });
+
+  /* Al pasar de 1100px (escritorio) se cierra y se libera el scroll */
+  const alCambiarAncho = e => { if (e.matches) toggleMenu(false); };
+  if (escritorio.addEventListener) escritorio.addEventListener('change', alCambiarAncho);
+  else escritorio.addListener(alCambiarAncho); // Safari antiguo
+
 
   /* ---------- Enlace activo según scroll ---------- */
   const links = [...nav.querySelectorAll('a')];
