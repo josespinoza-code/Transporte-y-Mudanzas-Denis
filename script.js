@@ -1,42 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
 
 
-  /* ---------- Carrusel de fondo del hero ---------- */
-  const slides = [...document.querySelectorAll('.hero__slide')];
-  const heroDots = document.getElementById('heroDots');
-  let heroIndex = 0, heroTimer;
-
-  slides.forEach((_, i) => {
-    const b = document.createElement('button');
-    b.setAttribute('aria-label', 'Ver foto ' + (i + 1));
-    b.addEventListener('click', () => { showSlide(i); restartHero(); });
-    heroDots.appendChild(b);
-  });
-
-  /* Las fotos 2 a 4 se descargan solo cuando se van a necesitar */
-  function cargar(i) {
-    const img = slides[i % slides.length];
-    if (!img.dataset.src) return;
-    img.srcset = img.dataset.srcset;
-    img.src = img.dataset.src;
-    delete img.dataset.src;
-  }
-  window.addEventListener('load', () => setTimeout(() => cargar(heroIndex + 1), 2500));
-
-  function showSlide(i) {
-    heroIndex = (i + slides.length) % slides.length;
-    cargar(heroIndex);
-    if (heroTimer) cargar(heroIndex + 1);
-    slides.forEach((s, n) => s.classList.toggle('active', n === heroIndex));
-    [...heroDots.children].forEach((d, n) => d.classList.toggle('active', n === heroIndex));
-  }
-  function restartHero() {
-    clearInterval(heroTimer);
-    heroTimer = setInterval(() => showSlide(heroIndex + 1), 5000);
-  }
-  showSlide(0);
-  restartHero();
-
   /* ---------- Camión de avance según scroll ---------- */
   const topbar = document.getElementById('topbar');
   function actualizarRuta() {

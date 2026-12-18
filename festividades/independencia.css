@@ -1,0 +1,438 @@
+/* ==========================================================
+   FESTIVIDAD: INDEPENDENCIA DE COSTA RICA (15 DE SETIEMBRE)
+   Archivo: festividades/independencia.css
+   Cintas y adornos del hero solo en el inicio (#topbar sin .compact).
+   El logo y su bandera se mantienen visibles al deslizar.
+   100% CSS puro + SVG embebidos (sin modificar HTML ni JS).
+   ========================================================== */
+
+/* ============ 1. VARIABLES DE TEMA ============ */
+:root {
+  --cr-azul: #002b7f;
+  --cr-azul-vivo: #0d47a1;
+  --cr-azul-noche: #031138;
+  --cr-blanco: #ffffff;
+  --cr-rojo: #ce1126;
+  --cr-rojo-oscuro: #9c0b1b;
+  --cr-oro: #f7b500;
+}
+
+/* ============ 2. BARRA SUPERIOR (#topbar) ============ */
+/* Al bajar (.compact), solo se desvanecen las cintas y la roseta del inicio;
+   el logo y su bandera (.logo / .logo::after) se mantienen visibles. */
+.topbar::before,
+.topbar .logo::after,
+.topbar .header::after {
+  transition: opacity 0.35s ease;
+}
+
+.topbar.compact::before,
+.topbar.compact .header::after {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Asegura que el logo siempre siga visible al deslizar */
+.topbar.compact .logo {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Mantiene el menú y el logo nítidos por encima del confeti y las cintas */
+.topbar .header {
+  position: relative;
+  z-index: 10;
+}
+
+/* Franja tricolor de la bandera más vibrante en el inicio */
+.topbar:not(.compact) .topbar__flag {
+  height: 5px;
+  background: linear-gradient(
+    90deg,
+    #002b7f 0% 16.66%,
+    #ffffff 16.66% 33.33%,
+    #ce1126 33.33% 66.66%,
+    #ffffff 66.66% 83.33%,
+    #002b7f 83.33% 100%
+  );
+  box-shadow: 0 1px 8px rgba(0, 43, 127, 0.55);
+}
+
+/* Barra de información superior con toque azul patrio translúcido */
+.topbar:not(.compact) .topbar__info {
+  background: rgba(3, 14, 46, 0.92);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Cintas ondeantes superiores (izquierda y derecha) — alineadas a la línea de abajo */
+.topbar:not(.compact)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 155px;
+  z-index: 2;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-image:
+    /* Cinta ondeante superior izquierda */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 130' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='gL' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23000' stop-opacity='0.28'/%3E%3Cstop offset='0.45' stop-color='%23fff' stop-opacity='0.14'/%3E%3Cstop offset='1' stop-color='%23000' stop-opacity='0.2'/%3E%3C/linearGradient%3E%3Cfilter id='shL' x='-10%25' y='-10%25' width='120%25' height='140%25'%3E%3CfeDropShadow dx='0' dy='4' stdDeviation='4' flood-color='%2301081c' flood-opacity='0.65'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23shL)'%3E%3Cpath d='M-10,0 L215,0 C145,28 110,62 60,84 C26,98 6,112 -10,126 Z' fill='%23002B7F'/%3E%3Cpath d='M-10,16 C6,2 34,-6 60,0 L185,0 C122,25 88,55 46,74 C18,86 2,98 -10,110 Z' fill='%23FFFFFF'/%3E%3Cpath d='M-10,28 C12,12 40,2 66,0 L152,0 C100,20 68,46 32,62 C10,72 -2,82 -10,92 Z' fill='%23CE1126'/%3E%3Cpath d='M-10,50 C14,34 40,18 68,0 L102,0 C66,22 38,38 14,50 C2,56 -4,62 -10,68 Z' fill='%23FFFFFF'/%3E%3Cpath d='M-10,60 C10,44 30,24 58,0 L78,0 C46,24 22,38 -10,52 Z' fill='%23002B7F'/%3E%3Cpath d='M-10,0 L215,0 C145,28 110,62 60,84 C26,98 6,112 -10,126 Z' fill='url(%23gL)'/%3E%3C/g%3E%3C/svg%3E"),
+    /* Cinta ondeante superior derecha */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 540 135' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='gR' x1='0' y1='0' x2='1' y2='0.6'%3E%3Cstop offset='0' stop-color='%23000' stop-opacity='0.24'/%3E%3Cstop offset='0.35' stop-color='%23fff' stop-opacity='0.16'/%3E%3Cstop offset='0.72' stop-color='%23000' stop-opacity='0.2'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0.1'/%3E%3C/linearGradient%3E%3Cfilter id='shR' x='-10%25' y='-10%25' width='120%25' height='140%25'%3E%3CfeDropShadow dx='0' dy='5' stdDeviation='5' flood-color='%2301081c' flood-opacity='0.65'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23shR)'%3E%3Cpath d='M0,0 L550,0 L550,94 C480,104 415,108 355,96 C270,79 205,94 128,60 C72,35 32,20 0,0 Z' fill='%23002B7F'/%3E%3Cpath d='M24,0 L550,0 L550,82 C482,91 416,94 358,82 C274,66 208,80 136,49 C86,28 52,16 24,0 Z' fill='%23FFFFFF'/%3E%3Cpath d='M54,0 L550,0 L550,68 C484,77 418,79 362,68 C280,52 212,66 144,38 C98,20 74,10 54,0 Z' fill='%23CE1126'/%3E%3Cpath d='M92,0 L550,0 L550,42 C486,50 420,52 366,42 C288,28 220,40 158,18 C132,9 112,4 92,0 Z' fill='%23FFFFFF'/%3E%3Cpath d='M124,0 L550,0 L550,24 C488,31 424,33 372,24 C298,12 232,22 176,6 C158,2 140,1 124,0 Z' fill='%23002B7F'/%3E%3Cpath d='M0,0 L550,0 L550,94 C480,104 415,108 355,96 C270,79 205,94 128,60 C72,35 32,20 0,0 Z' fill='url(%23gR)'/%3E%3C/g%3E%3C/svg%3E");
+  background-position:
+    left 35px,
+    right 35px;
+  background-size:
+    310px 108px,
+    470px 115px;
+}
+
+/* Bandera tricolor de Costa Rica en el borde superior izquierdo del logo (misma posición en PC y móvil) */
+.topbar .logo {
+  position: relative;
+  display: inline-block;
+}
+
+.topbar .logo::after {
+  content: "";
+  position: absolute;
+  left: 24%;
+  top: -10px;
+  bottom: auto;
+  width: 44px;
+  height: 36px;
+  transform: rotate(-16deg);
+  pointer-events: none;
+  z-index: 6;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 46'%3E%3Cdefs%3E%3Cfilter id='mf' x='-15%25' y='-15%25' width='130%25' height='140%25'%3E%3CfeDropShadow dx='0' dy='2' stdDeviation='2' flood-color='%23000a24' flood-opacity='0.75'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23mf)'%3E%3Cpath d='M4,12 Q18,2 32,12 Q46,22 60,12 L60,36 Q46,46 32,36 Q18,26 4,36 Z' fill='%23002B7F'/%3E%3Cpath d='M4,16 Q18,6 32,16 Q46,26 60,16 L60,32 Q46,42 32,32 Q18,22 4,32 Z' fill='%23FFFFFF'/%3E%3Cpath d='M4,20 Q18,10 32,20 Q46,30 60,20 L60,28 Q46,38 32,28 Q18,18 4,28 Z' fill='%23CE1126'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* ============ 3. HERO (#inicio) — ATMÓSFERA Y ADORNOS PATRIOS ============ */
+.hero {
+  background: #030e2f;
+}
+
+.hero__bg {
+  z-index: 0;
+}
+
+.hero__bg img.hero__slide {
+  filter: brightness(0.62) contrast(1.12) saturate(0.85);
+}
+
+/* Tinte azul real profundo de Costa Rica sobre la foto */
+.hero__overlay {
+  z-index: 1;
+  background-image:
+    radial-gradient(ellipse 68% 80% at 74% 56%, rgba(16, 62, 166, 0.22) 0%, rgba(4, 18, 62, 0.68) 70%, rgba(2, 10, 38, 0.88) 100%),
+    linear-gradient(180deg, rgba(2, 12, 44, 0.62) 0%, rgba(4, 20, 68, 0.14) 26%, rgba(4, 20, 68, 0.14) 74%, rgba(2, 10, 36, 0.82) 100%),
+    linear-gradient(
+      90deg,
+      rgba(2, 11, 42, 0.96) 0%,
+      rgba(3, 17, 60, 0.9) 38%,
+      rgba(6, 26, 86, 0.56) 65%,
+      rgba(4, 18, 62, 0.34) 100%
+    );
+}
+
+/* Capa 1 del hero: cintas ondeantes inferiores + globos tricolores flotantes */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-image:
+    /* Cinta tricolor curva inferior izquierda */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 185' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='blSh' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='0.22'/%3E%3Cstop offset='0.45' stop-color='%23000' stop-opacity='0.14'/%3E%3Cstop offset='1' stop-color='%23000' stop-opacity='0.3'/%3E%3C/linearGradient%3E%3Cfilter id='fBL' x='-5%25' y='-15%25' width='115%25' height='140%25'%3E%3CfeDropShadow dx='0' dy='-3' stdDeviation='5' flood-color='%23010924' flood-opacity='0.65'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23fBL)'%3E%3Cpath d='M-12,62 C110,46 218,86 352,138 C428,166 502,178 585,190 L-12,190 Z' fill='%23002B7F'/%3E%3Cpath d='M-12,80 C106,66 212,102 344,152 C414,178 480,185 552,190 L-12,190 Z' fill='%23FFFFFF'/%3E%3Cpath d='M-12,96 C100,84 202,116 328,164 C386,184 440,188 498,190 L-12,190 Z' fill='%23CE1126'/%3E%3Cpath d='M-12,138 C86,126 174,150 282,186 L-12,190 Z' fill='%23FFFFFF'/%3E%3Cpath d='M-12,154 C74,142 150,164 234,190 L-12,190 Z' fill='%23002B7F'/%3E%3Cpath d='M-12,62 C110,46 218,86 352,138 C428,166 502,178 585,190 L-12,190 Z' fill='url(%23blSh)'/%3E%3C/g%3E%3C/svg%3E"),
+    /* Cinta tricolor curva inferior derecha */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 180' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='brSh' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23000' stop-opacity='0.28'/%3E%3Cstop offset='0.52' stop-color='%23fff' stop-opacity='0.18'/%3E%3Cstop offset='1' stop-color='%23000' stop-opacity='0.22'/%3E%3C/linearGradient%3E%3Cfilter id='fBR' x='-10%25' y='-15%25' width='120%25' height='140%25'%3E%3CfeDropShadow dx='0' dy='-3' stdDeviation='5' flood-color='%23010924' flood-opacity='0.65'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23fBR)'%3E%3Cpath d='M-10,185 C82,166 146,132 238,108 C346,78 456,64 570,38 L570,185 Z' fill='%23002B7F'/%3E%3Cpath d='M24,185 C106,166 164,138 250,116 C354,88 462,74 570,52 L570,185 Z' fill='%23FFFFFF'/%3E%3Cpath d='M62,185 C134,168 184,146 264,126 C364,100 468,88 570,68 L570,185 Z' fill='%23CE1126'/%3E%3Cpath d='M138,185 C192,172 232,158 298,144 C384,124 478,114 570,98 L570,185 Z' fill='%23FFFFFF'/%3E%3Cpath d='M186,185 C232,175 266,165 322,154 C400,138 486,130 570,116 L570,185 Z' fill='%23002B7F'/%3E%3Cpath d='M-10,185 C82,166 146,132 238,108 C346,78 456,64 570,38 L570,185 Z' fill='url(%23brSh)'/%3E%3C/g%3E%3C/svg%3E"),
+    /* Globos inferior izquierda (rojo y blanco brillantes) */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 220'%3E%3Cdefs%3E%3CradialGradient id='bRed' cx='32%25' cy='28%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%23ff8a96'/%3E%3Cstop offset='35%25' stop-color='%23e31c32'/%3E%3Cstop offset='88%25' stop-color='%239c091a'/%3E%3Cstop offset='100%25' stop-color='%236d0512'/%3E%3C/radialGradient%3E%3CradialGradient id='bWht' cx='32%25' cy='26%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='55%25' stop-color='%23e6edf7'/%3E%3Cstop offset='90%25' stop-color='%23b5c4d8'/%3E%3Cstop offset='100%25' stop-color='%238c9db5'/%3E%3C/radialGradient%3E%3C/defs%3E%3C!-- Cuerdas --%3E%3Cpath d='M22,124 Q34,160 18,210' fill='none' stroke='%23ffffff' stroke-width='1.4' opacity='0.55'/%3E%3Cpath d='M58,162 Q64,188 52,216' fill='none' stroke='%23ffffff' stroke-width='1.4' opacity='0.55'/%3E%3C!-- Globo blanco --%3E%3Cg transform='rotate(12 58 128)'%3E%3Cellipse cx='58' cy='128' rx='30' ry='36' fill='url(%23bWht)'/%3E%3Cellipse cx='48' cy='112' rx='8' ry='13' fill='%23fff' opacity='0.75' transform='rotate(-22 48 112)'/%3E%3Cpolygon points='54,163 62,163 58,170' fill='%23c4d1e3'/%3E%3C/g%3E%3C!-- Globo rojo --%3E%3Cg transform='rotate(-10 22 72)'%3E%3Cellipse cx='22' cy='72' rx='38' ry='46' fill='url(%23bRed)'/%3E%3Cellipse cx='8' cy='52' rx='10' ry='16' fill='%23ffd8dc' opacity='0.65' transform='rotate(-20 8 52)'/%3E%3Cpolygon points='17,117 27,117 22,125' fill='%23a60a1c'/%3E%3C/g%3E%3C/svg%3E"),
+    /* Globos inferior derecha (azul, blanco y rojo brillantes) */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 245'%3E%3Cdefs%3E%3CradialGradient id='bBlu2' cx='34%25' cy='28%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%2378baff'/%3E%3Cstop offset='35%25' stop-color='%231059d6'/%3E%3Cstop offset='88%25' stop-color='%23002b7f'/%3E%3Cstop offset='100%25' stop-color='%23001b52'/%3E%3C/radialGradient%3E%3CradialGradient id='bWht2' cx='32%25' cy='26%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='55%25' stop-color='%23e6edf7'/%3E%3Cstop offset='90%25' stop-color='%23b5c4d8'/%3E%3Cstop offset='100%25' stop-color='%238c9db5'/%3E%3C/radialGradient%3E%3CradialGradient id='bRed2' cx='32%25' cy='28%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%23ff8a96'/%3E%3Cstop offset='35%25' stop-color='%23e31c32'/%3E%3Cstop offset='88%25' stop-color='%239c091a'/%3E%3Cstop offset='100%25' stop-color='%236d0512'/%3E%3C/radialGradient%3E%3C/defs%3E%3C!-- Cuerdas --%3E%3Cpath d='M124,118 Q106,160 116,232' fill='none' stroke='%23ffffff' stroke-width='1.4' opacity='0.5'/%3E%3Cpath d='M78,158 Q88,195 78,236' fill='none' stroke='%23ffffff' stroke-width='1.4' opacity='0.5'/%3E%3Cpath d='M126,188 Q112,212 120,242' fill='none' stroke='%23ffffff' stroke-width='1.4' opacity='0.5'/%3E%3C!-- Globo azul --%3E%3Cg transform='rotate(10 124 72)'%3E%3Cellipse cx='124' cy='72' rx='36' ry='44' fill='url(%23bBlu2)'/%3E%3Cellipse cx='111' cy='52' rx='10' ry='16' fill='%23d4ebff' opacity='0.68' transform='rotate(-20 111 52)'/%3E%3Cpolygon points='119,115 129,115 124,123' fill='%2300256b'/%3E%3C/g%3E%3C!-- Globo blanco --%3E%3Cg transform='rotate(-14 78 122)'%3E%3Cellipse cx='78' cy='122' rx='32' ry='39' fill='url(%23bWht2)'/%3E%3Cellipse cx='67' cy='105' rx='9' ry='14' fill='%23fff' opacity='0.78' transform='rotate(-20 67 105)'/%3E%3Cpolygon points='73,160 83,160 78,167' fill='%23bfcce0'/%3E%3C/g%3E%3C!-- Globo rojo --%3E%3Cg transform='rotate(6 124 156)'%3E%3Cellipse cx='124' cy='156' rx='29' ry='36' fill='url(%23bRed2)'/%3E%3Cellipse cx='114' cy='140' rx='8' ry='12' fill='%23ffd8dc' opacity='0.65' transform='rotate(-20 114 140)'/%3E%3Cpolygon points='120,191 128,191 124,198' fill='%239c091a'/%3E%3C/g%3E%3C/svg%3E");
+  background-position:
+    left bottom,
+    right bottom,
+    -6px calc(100% - 46px),
+    calc(100% + 10px) calc(100% - 44px);
+  background-size:
+    43% 145px,
+    40% 140px,
+    118px 200px,
+    138px 225px;
+}
+
+/* Capa 2 del hero: escarapela tricolor derecha + confeti tricolor sutil */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background-repeat: no-repeat, repeat;
+  background-image:
+    /* Escarapela / roseta tricolor con colas en el lado derecho */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 280'%3E%3Cdefs%3E%3Cfilter id='rosSh' x='-20%25' y='-15%25' width='140%25' height='140%25'%3E%3CfeDropShadow dx='0' dy='8' stdDeviation='7' flood-color='%23000a24' flood-opacity='0.72'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23rosSh)'%3E%3C!-- Cola izquierda --%3E%3Cpath d='M78,128 L34,264 L60,240 L76,268 L94,134 Z' fill='%23002B7F'/%3E%3Cpath d='M79,130 L42,256 L60,240 L73,261 L92,134 Z' fill='%23FFFFFF'/%3E%3Cpath d='M81,132 L54,244 L60,240 L68,248 L90,136 Z' fill='%23CE1126'/%3E%3C!-- Cola derecha --%3E%3Cpath d='M102,128 L146,264 L120,240 L104,268 L86,134 Z' fill='%23002B7F'/%3E%3Cpath d='M101,130 L138,256 L120,240 L107,261 L88,134 Z' fill='%23FFFFFF'/%3E%3Cpath d='M99,132 L126,244 L120,240 L112,248 L90,136 Z' fill='%23CE1126'/%3E%3C!-- Roseta plisada exterior (azul) --%3E%3Cg transform='translate(90 92)'%3E%3Ccircle r='70' fill='%23002B7F' stroke='%23001e5a' stroke-width='2'/%3E%3Cpath d='M0,-72 L9,-58 L20,-69 L24,-53 L38,-60 L37,-44 L53,-46 L47,-31 L63,-28 L53,-15 L68,-8 L55,2 L68,12 L53,18 L62,32 L46,34 L50,50 L34,47 L33,63 L19,56 L13,70 L2,59 L-8,71 L-15,57 L-28,66 L-30,50 L-46,54 L-43,38 L-59,37 L-52,22 L-67,16 L-56,4 L-68,-6 L-54,-14 L-63,-28 L-47,-31 L-52,-46 L-36,-44 L-36,-60 L-22,-53 L-18,-69 L-6,-58 Z' fill='%230b3da3' opacity='0.55'/%3E%3C!-- Anillo blanco plisado --%3E%3Ccircle r='54' fill='%23FFFFFF'/%3E%3Ccircle r='50' fill='none' stroke='%23d4dce8' stroke-width='2.5' stroke-dasharray='5 5'/%3E%3C!-- Anillo rojo --%3E%3Ccircle r='40' fill='%23CE1126'/%3E%3C!-- Centro bandera de Costa Rica --%3E%3Ccircle r='29' fill='%23FFFFFF' stroke='%239b0c1c' stroke-width='1.5'/%3E%3CclipPath id='crMid'%3E%3Ccircle r='27'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23crMid)'%3E%3Crect x='-28' y='-28' width='56' height='10' fill='%23002B7F'/%3E%3Crect x='-28' y='-18' width='56' height='9' fill='%23FFFFFF'/%3E%3Crect x='-28' y='-9' width='56' height='18' fill='%23CE1126'/%3E%3Crect x='-28' y='9' width='56' height='9' fill='%23FFFFFF'/%3E%3Crect x='-28' y='18' width='56' height='10' fill='%23002B7F'/%3E%3C!-- Escudo simplificado --%3E%3Cellipse cx='-8' cy='0' rx='6' ry='7.5' fill='%23f7b500' stroke='%23ffffff' stroke-width='1'/%3E%3Cellipse cx='-8' cy='0' rx='4' ry='5.2' fill='%2363b3ed'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
+    /* Patrón de confeti tricolor (rojo, azul, blanco) con baja opacidad */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='260' viewBox='0 0 340 260'%3E%3Cg opacity='0.25'%3E%3Crect x='22' y='28' width='16' height='7' rx='1' fill='%23CE1126' transform='rotate(28 30 31)'/%3E%3Crect x='112' y='18' width='14' height='6' rx='1' fill='%231d63ff' transform='rotate(-34 119 21)'/%3E%3Crect x='210' y='34' width='15' height='6.5' rx='1' fill='%23FFFFFF' transform='rotate(22 217 37)'/%3E%3Crect x='294' y='52' width='14' height='6' rx='1' fill='%23CE1126' transform='rotate(-26 301 55)'/%3E%3Crect x='58' y='96' width='13' height='5.5' rx='1' fill='%23FFFFFF' transform='rotate(-40 64 98)'/%3E%3Crect x='158' y='88' width='15' height='6.5' rx='1' fill='%23CE1126' transform='rotate(38 165 91)'/%3E%3Crect x='246' y='118' width='16' height='6.5' rx='1' fill='%231d63ff' transform='rotate(-20 254 121)'/%3E%3Crect x='308' y='148' width='14' height='6' rx='1' fill='%23FFFFFF' transform='rotate(32 315 151)'/%3E%3Crect x='28' y='176' width='15' height='6.5' rx='1' fill='%231d63ff' transform='rotate(42 35 179)'/%3E%3Crect x='128' y='198' width='14' height='6' rx='1' fill='%23FFFFFF' transform='rotate(-30 135 201)'/%3E%3Crect x='204' y='214' width='16' height='7' rx='1' fill='%23CE1126' transform='rotate(16 212 217)'/%3E%3Crect x='282' y='228' width='13' height='5.5' rx='1' fill='%231d63ff' transform='rotate(-44 288 230)'/%3E%3C/g%3E%3C/svg%3E");
+  background-position:
+    calc(100% - 10px) 132px,
+    0 0;
+  background-size:
+    152px 236px,
+    340px 260px;
+  animation: crConfetiFlota 14s linear infinite;
+}
+
+@keyframes crConfetiFlota {
+  0% {
+    background-position:
+      calc(100% - 10px) 132px,
+      0 0;
+  }
+  100% {
+    background-position:
+      calc(100% - 10px) 132px,
+      0 260px;
+  }
+}
+
+/* Contenido del hero siempre legible y encima de los adornos */
+.hero__content {
+  position: relative;
+  z-index: 5;
+}
+
+.hero__brand {
+  text-shadow: 0 2px 10px rgba(0, 8, 30, 0.75);
+}
+
+.hero h1 {
+  text-shadow: 0 4px 20px rgba(0, 8, 30, 0.78);
+}
+
+.hero h1 em {
+  color: var(--cr-oro);
+  text-shadow: 0 4px 18px rgba(0, 8, 30, 0.8);
+}
+
+.hero__text {
+  text-shadow: 0 2px 10px rgba(0, 8, 30, 0.75);
+}
+
+.hero .btn--yellow {
+  box-shadow: 0 8px 22px rgba(247, 181, 0, 0.32);
+}
+
+/* WhatsApp flotante con alta prioridad visual sobre las cintas */
+.wa-float {
+  z-index: 100;
+}
+
+/* ============ 4. TABLET (max-width: 1000px) ============ */
+@media (max-width: 1000px) {
+  .topbar:not(.compact)::before {
+    background-size:
+      230px 84px,
+      320px 86px;
+    background-position:
+      left 32px,
+      right 32px;
+  }
+
+  .hero::before {
+    background-size:
+      48% 125px,
+      46% 120px,
+      92px 158px,
+      108px 176px;
+  }
+
+  .hero::after {
+    background-size:
+      122px 190px,
+      300px 230px;
+    background-position:
+      calc(100% - 8px) 118px,
+      0 0;
+  }
+}
+
+/* ============ 5. VISTA CELULAR (max-width: 760px) ============ */
+@media (max-width: 760px) {
+  /* Header superior limpio: logo centrado + menú hamburguesa a la derecha (se mantiene al deslizar) */
+  .topbar .header {
+    position: relative;
+    justify-content: center;
+    min-height: 98px;
+  }
+
+  .topbar.compact .header {
+    min-height: 76px;
+  }
+
+  .topbar .logo {
+    margin: 0 auto;
+    position: relative;
+    z-index: 6;
+    display: inline-block;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  .topbar .burger {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 120;
+  }
+
+  /* Cintas tricolores ondeantes abrazando ambos lados superiores del logo */
+  .topbar:not(.compact)::before {
+    height: 120px;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 118' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='mSL' x='-10%25' y='-10%25' width='125%25' height='140%25'%3E%3CfeDropShadow dx='0' dy='4' stdDeviation='4' flood-color='%23000a24' flood-opacity='0.7'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23mSL)'%3E%3Cpath d='M-10,20 C48,14 96,42 156,14 C194,-4 226,-2 260,8 L260,26 C224,18 190,26 154,48 C96,84 44,98 -10,96 Z' fill='%23002B7F'/%3E%3Cpath d='M-10,32 C46,28 96,52 154,28 C192,12 224,10 260,16 L260,22 C224,16 190,22 154,42 C96,74 44,86 -10,84 Z' fill='%23FFFFFF'/%3E%3Cpath d='M-10,44 C46,42 96,62 154,40 C190,26 222,22 260,24 L260,28 C222,26 190,34 152,54 C96,82 44,90 -10,72 Z' fill='%23CE1126'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 118' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='mSR' x='-15%25' y='-10%25' width='125%25' height='140%25'%3E%3CfeDropShadow dx='0' dy='4' stdDeviation='4' flood-color='%23000a24' flood-opacity='0.7'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23mSR)'%3E%3Cpath d='M0,8 C36,-2 70,-4 106,14 C166,42 214,14 270,20 L270,96 C216,98 164,84 106,48 C70,26 36,18 0,26 Z' fill='%23002B7F'/%3E%3Cpath d='M0,16 C36,10 68,12 106,28 C164,52 214,28 270,32 L270,84 C216,86 164,74 106,42 C70,22 36,16 0,22 Z' fill='%23FFFFFF'/%3E%3Cpath d='M0,24 C38,22 70,26 106,40 C164,62 214,42 270,44 L270,72 C216,90 164,82 108,54 C70,34 38,26 0,28 Z' fill='%23CE1126'/%3E%3C/g%3E%3C/svg%3E");
+    background-position:
+      left 4px,
+      right 4px;
+    background-size:
+      48% 104px,
+      48% 104px;
+  }
+
+  /* Escarapela circular tricolor en la cinta derecha (bajo el menú hamburguesa) */
+  .topbar:not(.compact) .header::after {
+    content: "";
+    position: absolute;
+    right: 20px;
+    bottom: -18px;
+    width: 54px;
+    height: 54px;
+    z-index: 4;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3Cfilter id='mr' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeDropShadow dx='0' dy='3' stdDeviation='3' flood-color='%23000a24' flood-opacity='0.75'/%3E%3C/filter%3E%3C/defs%3E%3Cg transform='translate(50 50)' filter='url(%23mr)'%3E%3Ccircle r='44' fill='%23CE1126'/%3E%3Ccircle r='41' fill='none' stroke='%23990c1c' stroke-width='3' stroke-dasharray='4 4'/%3E%3Ccircle r='31' fill='%23FFFFFF'/%3E%3Ccircle r='23' fill='%23002B7F'/%3E%3Ccircle r='10' fill='%23FFFFFF'/%3E%3Ccircle r='4' fill='%23CE1126'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain;
+  }
+
+  /* Contenido del hero centrado */
+  .hero {
+    min-height: 495px;
+    padding-top: 108px;
+  }
+
+  .hero__content {
+    text-align: center;
+    padding-top: 28px;
+    padding-bottom: 42px;
+  }
+
+  .hero__brand {
+    font-size: 13.5px;
+    letter-spacing: 0.7px;
+  }
+
+  .hero h1 {
+    font-size: 46px;
+    line-height: 1.04;
+    margin: 8px 0 14px;
+  }
+
+  .hero h1 em {
+    font-size: 36px;
+    line-height: 1.08;
+    margin-top: 4px;
+  }
+
+  .hero__text {
+    font-size: 14.5px;
+    margin-bottom: 22px;
+  }
+
+  .hero__badges {
+    max-width: 340px;
+    margin: 0 auto 22px;
+    padding: 10px 8px;
+    border-radius: 12px;
+    background: rgba(3, 14, 46, 0.56);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(4px);
+  }
+
+  .hero__badges li {
+    justify-content: center;
+  }
+
+  .hero .btn--yellow {
+    width: min(330px, 100%);
+    padding: 14px 18px;
+    border-radius: 10px;
+  }
+
+  /* Cintas inferiores más compactas en móvil, sin globos que tapen texto */
+  .hero::before {
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 150' preserveAspectRatio='none'%3E%3Cpath d='M-10,12 C62,4 114,52 172,150 L-10,150 Z' fill='%23002B7F'/%3E%3Cpath d='M-10,28 C54,22 104,64 156,150 L-10,150 Z' fill='%23FFFFFF'/%3E%3Cpath d='M-10,44 C48,38 92,76 138,150 L-10,150 Z' fill='%23CE1126'/%3E%3Cpath d='M-10,82 C34,76 68,108 98,150 L-10,150 Z' fill='%23FFFFFF'/%3E%3Cpath d='M-10,98 C24,94 52,120 74,150 L-10,150 Z' fill='%23002B7F'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 150' preserveAspectRatio='none'%3E%3Cpath d='M230,22 C164,14 118,62 66,150 L230,150 Z' fill='%23002B7F'/%3E%3Cpath d='M230,38 C172,30 128,74 82,150 L230,150 Z' fill='%23FFFFFF'/%3E%3Cpath d='M230,54 C178,46 138,86 98,150 L230,150 Z' fill='%23CE1126'/%3E%3Cpath d='M230,90 C190,84 158,116 134,150 L230,150 Z' fill='%23FFFFFF'/%3E%3Cpath d='M230,104 C198,100 172,126 156,150 L230,150 Z' fill='%23002B7F'/%3E%3C/svg%3E");
+    background-position:
+      left bottom,
+      right bottom;
+    background-size:
+      118px 118px,
+      104px 104px;
+  }
+
+  /* Solo confeti ligero y sutil en móvil (la roseta ya está arriba junto al menú) */
+  .hero::after {
+    background-repeat: repeat;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='220' viewBox='0 0 260 220'%3E%3Cg opacity='0.25'%3E%3Crect x='14' y='24' width='12' height='5' rx='1' fill='%23CE1126' transform='rotate(32 20 26)'/%3E%3Crect x='228' y='30' width='12' height='5' rx='1' fill='%231d63ff' transform='rotate(-28 234 32)'/%3E%3Crect x='18' y='118' width='11' height='5' rx='1' fill='%23FFFFFF' transform='rotate(-38 23 120)'/%3E%3Crect x='232' y='128' width='12' height='5' rx='1' fill='%23CE1126' transform='rotate(24 238 130)'/%3E%3Crect x='34' y='186' width='11' height='4.5' rx='1' fill='%231d63ff' transform='rotate(42 39 188)'/%3E%3Crect x='212' y='188' width='12' height='5' rx='1' fill='%23FFFFFF' transform='rotate(-26 218 190)'/%3E%3C/g%3E%3C/svg%3E");
+    background-position: 0 0;
+    background-size: 260px 220px;
+    animation: crConfetiMovil 16s linear infinite;
+  }
+
+  @keyframes crConfetiMovil {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 220px; }
+  }
+}
+
+/* ============ 6. CELULARES MUY ESTRECHOS (max-width: 440px) ============ */
+@media (max-width: 440px) {
+  .hero h1 {
+    font-size: 40px;
+  }
+
+  .hero h1 em {
+    font-size: 31px;
+  }
+
+  .topbar:not(.compact) .header::after {
+    right: 12px;
+    bottom: -14px;
+    width: 46px;
+    height: 46px;
+  }
+
+  .hero::before {
+    background-size:
+      98px 98px,
+      86px 86px;
+  }
+}
+
+/* ============ 7. RESPETA PREFERENCIA DE MOVIMIENTO REDUCIDO ============ */
+@media (prefers-reduced-motion: reduce) {
+  .hero::after {
+    animation: none !important;
+  }
+
+  .topbar::before,
+  .topbar .logo::after,
+  .topbar .header::after {
+    transition: none !important;
+  }
+}

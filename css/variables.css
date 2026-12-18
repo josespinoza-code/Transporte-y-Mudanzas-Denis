@@ -1,0 +1,137 @@
+:root {
+   color-scheme: light;
+
+   /* ---- Paleta oficial ---- */
+   --navy: #101C2C;
+   /* azul marino principal */
+   --petrol: #263D59;
+   /* azul petróleo */
+   --red: #C8102E;
+   /* rojo corporativo */
+   --yellow: #F2B52B;
+   /* amarillo corporativo */
+   --bg-main: #E9EEF4;
+   /* gris azulado principal (secciones claras) */
+   --bg-alt: #DCE5EF;
+   /* gris azulado secundario (secciones claras) */
+   --surface: #FFFFFF;
+   /* blanco: textos sobre oscuro, tarjetas y campos */
+
+   /* ---- Derivados para estados interactivos ---- */
+   --petrol-light: #32506F;
+   /* hover sobre petróleo */
+   --blue-mid: #4A6A8F;
+   /* relleno de provincias en el mapa */
+   --red-hover: #A60D27;
+   --yellow-hover: #D9A226;
+   --yellow-active: #BF8F1E;
+
+   /* ---- Texto ---- */
+   --on-dark: #FFFFFF;
+   /* títulos sobre fondos oscuros */
+   --on-dark-text: #E1E8F0;
+   /* párrafos sobre fondos oscuros */
+   --on-dark-muted: #B9C6D5;
+   /* textos secundarios sobre fondos oscuros */
+   --ink-title: #101C2C;
+   /* títulos sobre fondos claros */
+   --ink-text: #43546A;
+   /* párrafos sobre fondos claros */
+   --ink-muted: #586B80;
+   /* textos secundarios sobre fondos claros */
+
+   /* ---- Bordes ---- */
+   --line-on-dark: rgba(255, 255, 255, 0.14);
+   --line-on-light: rgba(16, 28, 44, 0.16);
+
+   /* ---- Colores funcionales (marcas y estados; no forman parte de la identidad) ---- */
+   --green: #25D366;
+   /* WhatsApp */
+   --error: #D93025;
+
+   /* ---- Canales RGB para transparencias y sombras ---- */
+   --navy-rgb: 16, 28, 44;
+   --blue-rgb: 38, 61, 89;
+   --red-rgb: 200, 16, 46;
+   --yellow-rgb: 242, 181, 43;
+   --white-rgb: 255, 255, 255;
+   --green-rgb: 37, 211, 102;
+
+   --radius: 10px;
+   --max-w: 1400px;
+   --shadow: 0 4px 14px rgba(var(--navy-rgb), 0.12);
+
+   /* ---- Alias de compatibilidad con las hojas originales ---- */
+   --surface-dark: var(--petrol);
+   --navy-2: var(--petrol);
+   --heading: var(--ink-title);
+   --text: var(--ink-text);
+   --text-secondary: var(--ink-muted);
+   --muted: var(--ink-muted);
+   --blue-corporate: var(--petrol);
+   --blue-secondary: var(--petrol);
+   --blue-accent: var(--petrol);
+   --white: var(--surface);
+   --bg: var(--bg-main);
+   --line: var(--bg-alt);
+}
+
+/* Oscuras · azul marino */
+.hero,
+.topbar,
+.fleet,
+.coverage,
+.tips,
+.commitment,
+.why,
+.urgent-cta,
+.footer {
+   --sec-bg: var(--navy);
+   --t-title: var(--on-dark);
+   --t-text: var(--on-dark-text);
+   --t-muted: var(--on-dark-muted);
+   --card: var(--petrol);
+   --card-line: var(--line-on-dark);
+   --focus: var(--yellow);
+   --shadow: 0 10px 24px rgba(var(--navy-rgb), 0.45);
+   color: var(--t-text);
+}
+
+/* Oscuras · azul petróleo */
+.services,
+.perks,
+.gallery,
+.reviews,
+.faq {
+   --sec-bg: var(--petrol);
+   --t-title: var(--on-dark);
+   --t-text: var(--on-dark-text);
+   --t-muted: var(--on-dark-muted);
+   --card: var(--navy);
+   --card-line: var(--line-on-dark);
+   --focus: var(--yellow);
+   --shadow: 0 10px 24px rgba(var(--navy-rgb), 0.4);
+   color: var(--t-text);
+}
+
+/* Claras · gris azulado (únicamente Cómo trabajamos, Historia y Contacto) */
+.process,
+.story,
+.quote {
+   --t-title: var(--ink-title);
+   --t-text: var(--ink-text);
+   --t-muted: var(--ink-muted);
+   --card: var(--surface);
+   --card-line: var(--line-on-light);
+   --focus: var(--navy);
+   color: var(--t-text);
+}
+
+.process,
+.quote {
+   --sec-bg: var(--bg-alt);
+}
+
+.story {
+   --sec-bg: var(--bg-main);
+}

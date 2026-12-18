@@ -1,0 +1,322 @@
+/* ==========================================================
+   FESTIVIDAD · NAVIDAD
+   ----------------------------------------------------------
+   Cómo usarlo:
+     1) Pon este archivo junto a styles.css.
+     2) En index.html, DEBAJO de <link rel="stylesheet" href="styles.css">:
+            <link rel="stylesheet" href="navidad.css">
+     3) Para quitar la Navidad, borra esa línea. Nada más.
+
+   Qué incluye:
+     - Gorro de Navidad sobre el logo           (se queda al bajar)
+     - Tira de luces guindada de la barra        (se queda al bajar)
+     - Nieve cayendo en 3 capas                  (solo en el INICIO)
+
+   Todo es decoración: no mueve ni tapa clics (pointer-events: none).
+   ========================================================== */
+
+/* ---------- Ajustes rápidos (cambia estos valores a gusto) ---------- */
+:root {
+    /* Gorro: tamaño relativo al ancho del logo, y posición sobre él */
+    --nv-gorro-ancho: 22%;
+    /* más grande = gorro más grande */
+    --nv-gorro-izq: 1%;
+    /* alineado sobre la barra superior de la T */
+    --nv-gorro-arriba: 7%;
+    /* apoyado justo en el borde de la T (34%) */
+    --nv-gorro-giro: -10deg;
+    /* inclinación suave */
+
+    /* Luces: ancho de cada "curva" de cable */
+    --nv-luces-ancho: 160px;
+
+    /* Nieve: 1 = normal, 0 = sin nieve */
+    --nv-nieve: 1;
+
+    /* Mensaje especial debajo de constestamos a cualquier hora */
+    --nv-mensaje: "🎄 ¡Felices Fiestas! Transporte y Mudanzas Denis les desea una Feliz Navidad y Próspero Año Nuevo.";
+
+}
+
+/* ==========================================================
+   1) GORRO DE NAVIDAD EN EL LOGO
+   El logo está dentro de la barra fija, por eso el gorro
+   también se queda al bajar y se encoge junto con el logo.
+   ========================================================== */
+.logo {
+    position: relative;
+    display: block;
+}
+
+.logo::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    left: var(--nv-gorro-izq);
+    top: var(--nv-gorro-arriba);
+    width: var(--nv-gorro-ancho);
+    aspect-ratio: 6 / 5;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100'%3E %3Cdefs%3E %3ClinearGradient id='r' x1='0' y1='0' x2='1' y2='0'%3E %3Cstop offset='0' stop-color='%23e8333a'/%3E%3Cstop offset='.55' stop-color='%23d01f2c'/%3E%3Cstop offset='1' stop-color='%23a5121f'/%3E %3C/linearGradient%3E %3ClinearGradient id='w' x1='0' y1='0' x2='0' y2='1'%3E %3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='1' stop-color='%23dfe8f2'/%3E %3C/linearGradient%3E %3CradialGradient id='p' cx='.38' cy='.34' r='.75'%3E %3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='1' stop-color='%23d5e0ec'/%3E %3C/radialGradient%3E %3C/defs%3E %3Cpath d='M14 72 C16 38 40 10 72 9 C92 8 106 20 112 42 C115 54 114 66 112 76 Z' fill='url(%23r)'/%3E %3Cpath d='M26 68 C28 44 44 22 66 17' fill='none' stroke='%23ff7b80' stroke-opacity='.45' stroke-width='4' stroke-linecap='round'/%3E %3Ccircle cx='112' cy='44' r='12.5' fill='url(%23p)' stroke='%23c9d6e4' stroke-width='1'/%3E %3Crect x='5' y='64' width='112' height='26' rx='13' fill='url(%23w)' stroke='%23c9d6e4' stroke-width='1'/%3E %3Ccircle cx='24' cy='77' r='2.2' fill='%23c9d6e4' fill-opacity='.7'/%3E %3Ccircle cx='52' cy='80' r='2' fill='%23c9d6e4' fill-opacity='.7'/%3E %3Ccircle cx='82' cy='76' r='2.3' fill='%23c9d6e4' fill-opacity='.7'/%3E %3Ccircle cx='100' cy='81' r='1.8' fill='%23c9d6e4' fill-opacity='.7'/%3E %3C/svg%3E") center / contain no-repeat;
+    transform: rotate(var(--nv-gorro-giro));
+    transform-origin: 50% 85%;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
+    pointer-events: none;
+    transition:
+        width 0.25s ease,
+        left 0.25s ease,
+        top 0.25s ease;
+    animation: nv-gorro-balanceo 4.5s ease-in-out infinite;
+}
+
+/* Al bajar, el gorro también se hace más pequeño junto con el logo */
+.topbar.compact .logo::after {
+    width: 21%;
+    left: 1%;
+    top: 8%;
+}
+
+@keyframes nv-gorro-balanceo {
+
+    0%,
+    100% {
+        transform: rotate(var(--nv-gorro-giro));
+    }
+
+    50% {
+        transform: rotate(calc(var(--nv-gorro-giro) + 3deg));
+    }
+}
+
+/* ==========================================================
+   2) TIRA DE LUCES GUINDADA DE LA BARRA DE NAVEGACIÓN
+   Cuelga del borde inferior de la barra fija.
+     .topbar::before  -> cable + bombillos apagados
+     .topbar::after   -> bombillos encendidos (grupo A)
+     .ruta::after     -> bombillos encendidos (grupo B)
+   A y B parpadean de forma alternada.
+   ========================================================== */
+.topbar::before,
+.topbar::after,
+.ruta::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: calc(var(--nv-luces-ancho) * 32 / 160);
+    background-repeat: repeat-x;
+    background-position: left top;
+    background-size: var(--nv-luces-ancho) auto;
+    pointer-events: none;
+}
+
+.topbar::before {
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 32'%3E%3Cpath d='M0 0 Q80 24 160 0' fill='none' stroke='%232f8a55' stroke-width='1.6' stroke-linecap='round'/%3E%3Crect x='8' y='2.21' width='4' height='4.4' rx='1' fill='%231d3b2c'/%3E%3Cellipse cx='10' cy='12.01' rx='3.7' ry='5.1' fill='%236e1d22'/%3E%3Crect x='28' y='6.71' width='4' height='4.4' rx='1' fill='%231d3b2c'/%3E%3Cellipse cx='30' cy='16.51' rx='3.7' ry='5.1' fill='%236e5a1c'/%3E%3Crect x='48' y='9.71' width='4' height='4.4' rx='1' fill='%231d3b2c'/%3E%3Cellipse cx='50' cy='19.51' rx='3.7' ry='5.1' fill='%2317502f'/%3E%3Crect x='68' y='11.21' width='4' height='4.4' rx='1' fill='%231d3b2c'/%3E%3Cellipse cx='70' cy='21.01' rx='3.7' ry='5.1' fill='%231b3f66'/%3E%3Crect x='88' y='11.21' width='4' height='4.4' rx='1' fill='%231d3b2c'/%3E%3Cellipse cx='90' cy='21.01' rx='3.7' ry='5.1' fill='%236e1d22'/%3E%3Crect x='108' y='9.71' width='4' height='4.4' rx='1' fill='%231d3b2c'/%3E%3Cellipse cx='110' cy='19.51' rx='3.7' ry='5.1' fill='%236e5a1c'/%3E%3Crect x='128' y='6.71' width='4' height='4.4' rx='1' fill='%231d3b2c'/%3E%3Cellipse cx='130' cy='16.51' rx='3.7' ry='5.1' fill='%2317502f'/%3E%3Crect x='148' y='2.21' width='4' height='4.4' rx='1' fill='%231d3b2c'/%3E%3Cellipse cx='150' cy='12.01' rx='3.7' ry='5.1' fill='%231b3f66'/%3E%3C/svg%3E");
+}
+
+.topbar::after {
+    z-index: 2;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 32'%3E%3Crect x='8' y='2.21' width='4' height='4.4' rx='1' fill='%231d3b2c'/%3E%3Ccircle cx='10' cy='12.01' r='9' fill='%23ff3b3b' fill-opacity='.20'/%3E%3Ccircle cx='10' cy='12.01' r='6.4' fill='%23ff3b3b' fill-opacity='.28'/%3E%3Cellipse cx='10' cy='12.01' rx='3.7' ry='5.1' fill='%23ff3b3b'/%3E%3Cellipse cx='8.9' cy='10.21' rx='1' ry='1.8' fill='%23fff' fill-opacity='.75'/%3E%3Crect x='48' y='9.71' width='4' height='4.4' rx='1' fill='%231d3b2c'/%3E%3Ccircle cx='50' cy='19.51' r='9' fill='%233bd16f' fill-opacity='.20'/%3E%3Ccircle cx='50' cy='19.51' r='6.4' fill='%233bd16f' fill-opacity='.28'/%3E%3Cellipse cx='50' cy='19.51' rx='3.7' ry='5.1' fill='%233bd16f'/%3E%3Cellipse cx='48.9' cy='17.71' rx='1' ry='1.8' fill='%23fff' fill-opacity='.75'/%3E%3Crect x='88' y='11.21' width='4' height='4.4' rx='1' fill='%231d3b2c'/%3E%3Ccircle cx='90' cy='21.01' r='9' fill='%23ff3b3b' fill-opacity='.20'/%3E%3Ccircle cx='90' cy='21.01' r='6.4' fill='%23ff3b3b' fill-opacity='.28'/%3E%3Cellipse cx='90' cy='21.01' rx='3.7' ry='5.1' fill='%23ff3b3b'/%3E%3Cellipse cx='88.9' cy='19.21' rx='1' ry='1.8' fill='%23fff' fill-opacity='.75'/%3E%3Crect x='128' y='6.71' width='4' height='4.4' rx='1' fill='%231d3b2c'/%3E%3Ccircle cx='130' cy='16.51' r='9' fill='%233bd16f' fill-opacity='.20'/%3E%3Ccircle cx='130' cy='16.51' r='6.4' fill='%233bd16f' fill-opacity='.28'/%3E%3Cellipse cx='130' cy='16.51' rx='3.7' ry='5.1' fill='%233bd16f'/%3E%3Cellipse cx='128.9' cy='14.71' rx='1' ry='1.8' fill='%23fff' fill-opacity='.75'/%3E%3C/svg%3E");
+    animation: nv-luces-a 1.6s ease-in-out infinite;
+}
+
+.ruta::after {
+    z-index: 2;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 32'%3E%3Crect x='28' y='6.71' width='4' height='4.4' rx='1' fill='%231d3b2c'/%3E%3Ccircle cx='30' cy='16.51' r='9' fill='%23ffd23f' fill-opacity='.20'/%3E%3Ccircle cx='30' cy='16.51' r='6.4' fill='%23ffd23f' fill-opacity='.28'/%3E%3Cellipse cx='30' cy='16.51' rx='3.7' ry='5.1' fill='%23ffd23f'/%3E%3Cellipse cx='28.9' cy='14.71' rx='1' ry='1.8' fill='%23fff' fill-opacity='.75'/%3E%3Crect x='68' y='11.21' width='4' height='4.4' rx='1' fill='%231d3b2c'/%3E%3Ccircle cx='70' cy='21.01' r='9' fill='%233da5ff' fill-opacity='.20'/%3E%3Ccircle cx='70' cy='21.01' r='6.4' fill='%233da5ff' fill-opacity='.28'/%3E%3Cellipse cx='70' cy='21.01' rx='3.7' ry='5.1' fill='%233da5ff'/%3E%3Cellipse cx='68.9' cy='19.21' rx='1' ry='1.8' fill='%23fff' fill-opacity='.75'/%3E%3Crect x='108' y='9.71' width='4' height='4.4' rx='1' fill='%231d3b2c'/%3E%3Ccircle cx='110' cy='19.51' r='9' fill='%23ffd23f' fill-opacity='.20'/%3E%3Ccircle cx='110' cy='19.51' r='6.4' fill='%23ffd23f' fill-opacity='.28'/%3E%3Cellipse cx='110' cy='19.51' rx='3.7' ry='5.1' fill='%23ffd23f'/%3E%3Cellipse cx='108.9' cy='17.71' rx='1' ry='1.8' fill='%23fff' fill-opacity='.75'/%3E%3Crect x='148' y='2.21' width='4' height='4.4' rx='1' fill='%231d3b2c'/%3E%3Ccircle cx='150' cy='12.01' r='9' fill='%233da5ff' fill-opacity='.20'/%3E%3Ccircle cx='150' cy='12.01' r='6.4' fill='%233da5ff' fill-opacity='.28'/%3E%3Cellipse cx='150' cy='12.01' rx='3.7' ry='5.1' fill='%233da5ff'/%3E%3Cellipse cx='148.9' cy='10.21' rx='1' ry='1.8' fill='%23fff' fill-opacity='.75'/%3E%3C/svg%3E");
+    animation: nv-luces-b 1.6s ease-in-out infinite;
+}
+
+@keyframes nv-luces-a {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.18;
+    }
+}
+
+@keyframes nv-luces-b {
+
+    0%,
+    100% {
+        opacity: 0.18;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Con el menú lateral abierto, las luces se esconden para no tapar el menú */
+.topbar:has(.nav.open)::before,
+.topbar:has(.nav.open)::after,
+.topbar:has(.nav.open) .ruta::after {
+    visibility: hidden;
+}
+
+/* ==========================================================
+   3) NIEVE LIGERA CAYENDO (SOLO EN EL INICIO)
+   Vive dentro de .hero, así que desaparece al bajar.
+   Dos capas suaves detrás del texto para no saturar la vista:
+     .hero__bg::after -> lejos  (detrás del degradado oscuro)
+     .hero::before    -> media  (suave, detrás del texto)
+   ========================================================== */
+.hero__bg::after,
+.hero::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    pointer-events: none;
+    opacity: var(--nv-nieve);
+    will-change: transform;
+}
+
+/* --- Capa lejana: pocos copos chicos y lentos --- */
+.hero__bg::after {
+    top: -280px;
+    left: -280px;
+    right: -280px;
+    background-image:
+        radial-gradient(circle at 48px 54px, rgba(255, 255, 255, 0.68) 1.2px, rgba(255, 255, 255, 0) 2.1px),
+        radial-gradient(circle at 142px 96px, rgba(255, 255, 255, 0.60) 1.3px, rgba(255, 255, 255, 0) 2.2px),
+        radial-gradient(circle at 228px 40px, rgba(255, 255, 255, 0.62) 1.1px, rgba(255, 255, 255, 0) 1.9px),
+        radial-gradient(circle at 92px 198px, rgba(255, 255, 255, 0.58) 1.2px, rgba(255, 255, 255, 0) 2.0px),
+        radial-gradient(circle at 204px 176px, rgba(255, 255, 255, 0.64) 1.3px, rgba(255, 255, 255, 0) 2.2px),
+        radial-gradient(circle at 256px 242px, rgba(255, 255, 255, 0.55) 1.1px, rgba(255, 255, 255, 0) 1.8px);
+    background-size: 280px 280px;
+    animation:
+        nv-caida-lejos 24s linear infinite,
+        nv-viento-lejos 10s ease-in-out infinite alternate;
+}
+
+/* --- Capa media: pocos copos medianos, sin tapar el texto --- */
+.hero::before {
+    z-index: 3;
+    top: -360px;
+    left: -360px;
+    right: -360px;
+    background-image:
+        radial-gradient(circle at 64px 82px, rgba(255, 255, 255, 0.72) 0, rgba(255, 255, 255, 0.62) 1.4px, rgba(255, 255, 255, 0) 2.9px),
+        radial-gradient(circle at 188px 144px, rgba(255, 255, 255, 0.66) 0, rgba(255, 255, 255, 0.56) 1.3px, rgba(255, 255, 255, 0) 2.8px),
+        radial-gradient(circle at 294px 66px, rgba(255, 255, 255, 0.68) 0, rgba(255, 255, 255, 0.58) 1.5px, rgba(255, 255, 255, 0) 3.1px),
+        radial-gradient(circle at 116px 286px, rgba(255, 255, 255, 0.64) 0, rgba(255, 255, 255, 0.54) 1.4px, rgba(255, 255, 255, 0) 2.9px),
+        radial-gradient(circle at 268px 258px, rgba(255, 255, 255, 0.70) 0, rgba(255, 255, 255, 0.60) 1.3px, rgba(255, 255, 255, 0) 2.8px);
+    background-size: 360px 360px;
+    animation:
+        nv-caida-media 16s linear infinite,
+        nv-viento-media 8s ease-in-out infinite alternate;
+}
+
+/* Caída (se mueve justo el alto de la "baldosa" para que no se note el corte) */
+@keyframes nv-caida-lejos {
+    to {
+        transform: translate3d(0, 280px, 0);
+    }
+}
+
+@keyframes nv-caida-media {
+    to {
+        transform: translate3d(0, 360px, 0);
+    }
+}
+
+/* Vaivén del viento (usa la propiedad "translate", se suma a la caída) */
+@keyframes nv-viento-lejos {
+    from {
+        translate: -16px 0;
+    }
+
+    to {
+        translate: 16px 0;
+    }
+}
+
+@keyframes nv-viento-media {
+    from {
+        translate: -26px 0;
+    }
+
+    to {
+        translate: 26px 0;
+    }
+}
+
+/* Mensaje festivo en la seccion de constestamos a cualquier hora */
+.urgent-cta__inner::after {
+    content: var(--nv-mensaje);
+    display: inline-block;
+    margin-top: 22px;
+    padding: 9px 18px;
+    max-width: 680px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: #f4f6fb;
+    background: rgba(214, 40, 40, 0.16);
+    border: 1px solid rgba(247, 181, 0, 0.48);
+    border-radius: 999px;
+}
+
+/* ---------- Pantallas pequeñas ---------- */
+@media (max-width: 760px) {
+    :root {
+        --nv-luces-ancho: 112px;
+        --nv-gorro-ancho: 22%;
+        --nv-gorro-izq: 1%;
+        --nv-gorro-arriba: 7%;
+    }
+
+    .topbar.compact .logo::after {
+        width: 21%;
+        left: 5.5%;
+        top: 8%;
+    }
+
+    .urgent-cta__inner::after {
+        margin-top: 18px;
+        padding: 9px 14px;
+        font-size: 12.5px;
+        border-radius: 12px;
+    }
+}
+
+/* ---------- Si la persona prefiere menos movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+
+    .logo::after,
+    .topbar::after,
+    .ruta::after,
+    .hero__bg::after,
+    .hero::before {
+        animation: none !important;
+    }
+
+    /* Luces quietas y encendidas */
+    .topbar::after,
+    .ruta::after {
+        opacity: 1;
+    }
+
+    /* Nieve quieta y más tenue */
+    .hero__bg::after,
+    .hero::before {
+        opacity: calc(var(--nv-nieve) * 0.5);
+    }
+}
+
+/* ---------- Impresión ---------- */
+@media print {
+
+    .logo::after,
+    .topbar::before,
+    .topbar::after,
+    .ruta::after,
+    .hero__bg::after,
+    .hero::before {
+        display: none;
+    }
+}

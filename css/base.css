@@ -1,0 +1,232 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: "Roboto", Arial, sans-serif;
+  color: var(--on-dark-text);
+  background: var(--navy);
+  line-height: 1.4;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Respeta la proporción de las imágenes que tienen width y height en el HTML */
+:where(img) {
+  width: auto;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Foco visible coherente en todo el sitio */
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--focus, var(--yellow));
+  outline-offset: 2px;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ============ UTILIDADES GLOBALES ============ */
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.title {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--t-title, var(--on-dark));
+  letter-spacing: 0.2px;
+  position: relative;
+}
+
+/* Línea corporativa roja bajo los títulos centrados (no altera el diseño) */
+.services .title::after,
+.fleet .title::after,
+.gallery .title::after,
+.reviews .title::after,
+.quote .title::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 42px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--red);
+  transform: translateX(-50%);
+}
+
+.title--light {
+  color: var(--on-dark);
+}
+
+.wa-ico {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  border: 0;
+  border-radius: 6px;
+  padding: 14px 22px;
+  transition: transform 0.15s, background-color 0.2s, box-shadow 0.2s, color 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn--yellow {
+  background: var(--yellow);
+  color: var(--navy);
+}
+
+.btn--yellow:hover {
+  background: var(--yellow-hover);
+}
+
+.btn--yellow:active {
+  background: var(--yellow-active);
+  transform: translateY(0);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--focus, var(--yellow));
+  outline-offset: 3px;
+}
+
+.btn--yellow:focus-visible {
+  outline-color: var(--on-dark);
+}
+
+:is(.process, .story, .quote) .btn--yellow:focus-visible {
+  outline-color: var(--navy);
+}
+
+.btn--navy {
+  background: var(--card, var(--petrol));
+  color: var(--on-dark);
+  box-shadow: inset 0 0 0 2px var(--red);
+}
+
+.btn--navy:hover {
+  background: var(--red);
+}
+
+.btn--navy:active {
+  background: var(--red-hover);
+  transform: translateY(0);
+}
+
+:is(.process, .story, .quote) .btn--navy {
+  background: transparent;
+  color: var(--navy);
+}
+
+:is(.process, .story, .quote) .btn--navy:hover {
+  background: var(--red);
+  color: var(--on-dark);
+}
+
+.btn--sm {
+  font-size: 12px;
+  padding: 9px 16px;
+  border-radius: 5px;
+}
+
+.btn--sm svg {
+  width: 16px;
+  height: 16px;
+  fill: var(--surface);
+}
+
+.btn--full {
+  width: 100%;
+  border-radius: 4px;
+  padding: 11px;
+}
+
+.chev {
+  width: 16px;
+  height: 16px;
+  margin-left: 12px;
+}
+
+.card {
+  background: var(--card, var(--surface));
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* Aparición al bajar */
+.por-aparecer {
+  opacity: 0;
+}
+
+/* Bloquea el scroll (menú lateral abierto, galería, etc.) */
+body.sin-scroll {
+  overflow: hidden;
+}
+
+
+/* Secciones con .container: el fondo ocupa todo el ancho sin modificar su tamaño ni su contenido */
+.perks,
+.gallery,
+.reviews,
+.why,
+.quote {
+  position: relative;
+  isolation: isolate;
+}
+
+.perks::before,
+.gallery::before,
+.reviews::before,
+.why::before,
+.quote::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background: var(--sec-bg);
+  pointer-events: none;
+}
